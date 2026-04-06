@@ -1,10 +1,10 @@
 ﻿
 namespace LogicaNegocio.Excepciones
 {
-	public class LogicaNegocioExcepcion : Exception
+	public class LogicaNegocioException : Exception
 	{
-    	public LogicaNegocioExcepcion() { }
+    	public LogicaNegocioException() { }
      
-    	public LogicaNegocioExcepcion(string? message) { } 
+    	public LogicaNegocioException(string? message) { } 
 	}
 }

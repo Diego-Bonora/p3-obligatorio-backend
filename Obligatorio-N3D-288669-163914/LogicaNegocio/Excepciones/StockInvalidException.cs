@@ -1,5 +1,5 @@
 
-namespace LogicaNegocio.Excepciones;
+namespace LogicaNegocio.Excepciones
 {
     public class StockInvalidException : LogicaNegocioException
     {

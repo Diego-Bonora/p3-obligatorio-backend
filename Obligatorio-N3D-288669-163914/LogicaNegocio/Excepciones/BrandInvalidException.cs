@@ -1,7 +1,7 @@
 
-namespace LogicaNegocio.Excepciones;
+namespace LogicaNegocio.Excepciones
 {
-    public class BrandInvalidException : LogicaNegocioExcepcion
+    public class BrandInvalidException : LogicaNegocioException
     {
         public BrandInvalidException() { }
 
