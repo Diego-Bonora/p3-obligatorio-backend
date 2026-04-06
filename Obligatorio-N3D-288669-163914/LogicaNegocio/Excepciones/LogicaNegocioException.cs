@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿
 namespace LogicaNegocio.Excepciones
 {
-    internal class LogicaNegocioException
-    {
-    }
+	public class LogicaNegocioExcepcion : Exception
+	{
+    	public LogicaNegocioExcepcion() { }
+     
+    	public LogicaNegocioExcepcion(string? message) { } 
+	}
 }
