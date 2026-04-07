@@ -10,7 +10,7 @@ public record VOModel
         Validate();
     }
 
-    public void Validate()
+    private void Validate()
     {
         if (string.IsNullOrEmpty(Value.Trim()))
         {

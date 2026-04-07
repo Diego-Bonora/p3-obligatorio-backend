@@ -2,7 +2,7 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Equipment
+public abstract class Equipment
 {
     public int Id { get; set; }
     public VOBrand Brand { get; set; }

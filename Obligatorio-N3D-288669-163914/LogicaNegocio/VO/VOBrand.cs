@@ -10,7 +10,7 @@ public record VOBrand
         Validate();
     }
 
-    public void Validate()
+    private void Validate()
     {
         if (string.IsNullOrEmpty(Value.Trim()))
         {

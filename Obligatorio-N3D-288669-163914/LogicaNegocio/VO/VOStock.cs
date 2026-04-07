@@ -1,6 +1,6 @@
 namespace LogicaNegocio.Excepciones;
 
-public class VOStock
+public record VOStock
 {
     public int Value { get; private set; }
 
@@ -10,7 +10,7 @@ public class VOStock
         Validate();
     }
 
-    public void Validate()
+    private void Validate()
     {
         if (Value < 0)
         {
