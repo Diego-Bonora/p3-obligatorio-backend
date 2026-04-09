@@ -4,18 +4,17 @@ namespace LogicaNegocio.Entidades;
 
 public class Mount
 {
-    public VOFrameType FrameType { get; set; }
-
+    public FrameType FrameType { get; set; }
     public VOPayload Payload { get; set; }
-
     public bool Computerized { get; set; }
 
     private Mount()
+    
     {
         
     }
 
-    public Mount(VOFrameType frameType, VOPayload payload, bool computerized)
+    public Mount(FrameType frameType, VOPayload payload, bool computerized)
     {
         FrameType = frameType;
         Payload = payload;
