@@ -8,14 +8,14 @@ public class Mount
 
     public VOPayload Payload { get; set; }
 
-    public VOComputerized Computerized { get; set; }
+    public bool Computerized { get; set; }
 
     private Mount()
     {
         
     }
 
-    public Mount(VOFrameType frameType, VOPayload payload, VOComputerized computerized)
+    public Mount(VOFrameType frameType, VOPayload payload, bool computerized)
     {
         FrameType = frameType;
         Payload = payload;
