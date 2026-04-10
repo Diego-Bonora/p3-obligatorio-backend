@@ -2,7 +2,7 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Mount
+public class Mount:Equipment
 {
     public FrameType FrameType { get; set; }
     public VOPayload Payload { get; set; }

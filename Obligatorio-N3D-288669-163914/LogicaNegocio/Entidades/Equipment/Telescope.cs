@@ -2,7 +2,7 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Telescope
+public class Telescope:Equipment
 {
     public VOOpening Opening { get; set; }
 
