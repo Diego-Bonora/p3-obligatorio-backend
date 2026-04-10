@@ -2,7 +2,7 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Camera
+public class Camera:Equipment
 {
     public SensorType SensorType { get; set; }
     public VOResolution Resolution { get; set; }

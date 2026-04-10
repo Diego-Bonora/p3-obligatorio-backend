@@ -9,7 +9,7 @@ public abstract class Equipment
     public VOModel Model { get; set; }
     public VOStock Stock { get; set; }
 
-    private Equipment()
+    protected Equipment()
     {
         
     }

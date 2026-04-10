@@ -2,13 +2,13 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Eyepice
+public class Eyepice: Equipment
 {
     public VODiameter Diameter { get; set; }
 
     public VOViewingAngle ViewingAngle { get; set; }
 
-    private Eyepice()
+    protected Eyepice()
     {
         
     }
