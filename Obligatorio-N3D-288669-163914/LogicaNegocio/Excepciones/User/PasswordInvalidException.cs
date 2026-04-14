@@ -4,5 +4,5 @@ public class PasswordInvalidException : LogicaNegocioException
 {
     public PasswordInvalidException() { }
     
-    public PasswordInvalidException(string? message) { }
+    public PasswordInvalidException(string? message): base(message) { }
 }

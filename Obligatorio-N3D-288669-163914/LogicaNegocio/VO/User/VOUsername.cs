@@ -14,7 +14,7 @@ public record VOUsername
     {
         if (string.IsNullOrEmpty(Value.Trim()))
         {
-            throw new UsernameInvalidException();
+            throw new UsernameInvalidException("El usuario no puede estar vacio");
         }
     }
 }

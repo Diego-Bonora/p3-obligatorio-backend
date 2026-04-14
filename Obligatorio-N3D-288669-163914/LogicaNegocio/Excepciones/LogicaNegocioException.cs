@@ -5,6 +5,6 @@ namespace LogicaNegocio.Excepciones
 	{
     	public LogicaNegocioException() { }
      
-    	public LogicaNegocioException(string? message) { } 
+    	public LogicaNegocioException(string? message) : base(message){ } 
 	}
 }
