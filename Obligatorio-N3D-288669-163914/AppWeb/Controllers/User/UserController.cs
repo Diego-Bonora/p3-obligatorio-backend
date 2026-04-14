@@ -32,7 +32,7 @@ public class UserController: Controller
           {
               LoginDto dto = new LoginDto(user.Username, user.Password);                                                                                                                                                           
               _login.Ejecutar(dto);
-              return RedirectToAction("Index");                                                                                                                                                                                    
+              return RedirectToAction("Index", "Home");                                                                                                                                                                                 
           }                               
           catch (UserNotFoundException ex)
           {                                                                                                                                                                                                                        

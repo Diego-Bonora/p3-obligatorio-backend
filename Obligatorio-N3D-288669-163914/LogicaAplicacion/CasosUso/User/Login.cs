@@ -18,11 +18,10 @@ public class Login: ICULogin<LoginDto>
         {
             throw new NullDataException("User no puede ser null");
         }
+        
         var user = _repo.GetByUsername(dtoLogin.Username);
-        if (user == null)
+        if (user == null || user.Password.Value != dtoLogin.Password)
             throw new UserNotFoundException("Usuario no encontrado");
-        if (user.Password.Value != dtoLogin.Password)                                                                                                                                                                                 
-            throw new PasswordInvalidException("Contraseña incorrecta");
 
     }
     

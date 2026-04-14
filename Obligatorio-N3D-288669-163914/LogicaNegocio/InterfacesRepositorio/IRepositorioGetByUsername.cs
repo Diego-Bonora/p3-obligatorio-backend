@@ -1,6 +1,8 @@
+using LogicaNegocio.Excepciones;
+
 namespace LogicaNegocio.InterfacesRepositorio;
 
 public interface IRepositorioGetByUsername <T>
 {
-    T? GetByUsername(string username);
+    T? GetByUsername(String username);
 }
