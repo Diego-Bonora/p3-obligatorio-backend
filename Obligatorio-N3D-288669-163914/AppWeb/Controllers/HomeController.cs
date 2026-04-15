@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using AppWeb.Filters;
 using AppWeb.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,6 +7,7 @@ namespace AppWeb.Controllers;
 
 public class HomeController : Controller
 {
+    [Loged]
     public IActionResult Index()
     {
         var username = HttpContext.Session.GetString("User");
