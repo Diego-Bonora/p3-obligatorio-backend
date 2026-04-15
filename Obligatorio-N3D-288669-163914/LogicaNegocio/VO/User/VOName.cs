@@ -1,6 +1,6 @@
 namespace LogicaNegocio.Excepciones;
 
-public class VOName
+public record VOName
 {
     public string Value { get; private set; }
 

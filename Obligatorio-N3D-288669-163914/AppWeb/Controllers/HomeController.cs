@@ -1,25 +1,28 @@
+using System.Diagnostics;
+using AppWeb.Filters;
 using AppWeb.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
-namespace AppWeb.Controllers
+namespace AppWeb.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    [Loged]
+    public IActionResult Index()
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        var username = HttpContext.Session.GetString("User");
+        ViewBag.Username = username;
+        return View();
+    }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+    public IActionResult Privacy()
+    {
+        return View();
+    }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

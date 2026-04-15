@@ -1,7 +1,20 @@
+using Infraestructura.ListaMemoria;
+using LogicaAplicacion.CasosUso.User;
+using LogicaAplicacion.Dtos.User;
+using LogicaNegocio.InterfacesCasoDeUso;
+using LogicaNegocio.InterfacesRepositorio;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSession();
+// Contenedor de inyeccion de dependencias
+//Inyeccion a los repositorios
+builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
+
+//Inyeccion a los Casos de uso
+builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
 
 var app = builder.Build();
 
@@ -17,12 +30,12 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthorization();
-
+app.UseSession();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+        "default",
+        "{controller=Login}/{action=Login}/{id?}")
     .WithStaticAssets();
 
 
