@@ -15,6 +15,7 @@ public class HomeController : Controller
         return View();
     }
 
+    [Loged]
     public IActionResult Privacy()
     {
         return View();

@@ -32,8 +32,9 @@ public class LoginController : Controller
         try
         {
             var dto = new LoginDto(user.Username, user.Password);
-            _login.Ejecutar(dto);
+            var loggedUser = _login.Ejecutar(dto);
             HttpContext.Session.SetString("User", user.Username);
+            HttpContext.Session.SetString("Role", loggedUser.GetType().Name);
             return RedirectToAction("Index", "Home");
         }
         catch (UserNotFoundException ex)

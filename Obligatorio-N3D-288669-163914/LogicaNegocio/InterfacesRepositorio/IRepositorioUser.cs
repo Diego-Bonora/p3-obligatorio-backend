@@ -3,5 +3,6 @@ using LogicaNegocio.Entidades;
 namespace LogicaNegocio.InterfacesRepositorio;
 
 public interface IRepositorioUser:
-IRepositorioGetByUsername<User>
+    IRepositorioGetByUsername<User>,
+    IRepositorioAdd<User>
 { }
