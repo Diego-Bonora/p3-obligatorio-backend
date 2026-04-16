@@ -1,6 +1,8 @@
+using LogicaNegocio.Entidades;
+
 namespace LogicaNegocio.InterfacesCasoDeUso;
 
 public interface ICULogin<T>
 {
-    void Ejecutar(T obj);
+    User Ejecutar(T obj);
 }

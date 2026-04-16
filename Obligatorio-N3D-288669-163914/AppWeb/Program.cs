@@ -4,39 +4,48 @@ using LogicaAplicacion.Dtos.User;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
 
-var builder = WebApplication.CreateBuilder(args);
+namespace AppWeb;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
-builder.Services.AddSession();
+        builder.Services.AddControllersWithViews();
+        builder.Services.AddSession();
 // Contenedor de inyeccion de dependencias
 //Inyeccion a los repositorios
-builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
+        builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
 
 //Inyeccion a los Casos de uso
-builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
+        builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
+        builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
 
-var app = builder.Build();
+        var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+        if (!app.Environment.IsDevelopment())
+        {
+            app.UseExceptionHandler("/Home/Error");
+            // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+            app.UseHsts();
+        }
+
+        app.UseHttpsRedirection();
+        app.UseRouting();
+
+        app.UseAuthorization();
+        app.UseSession();
+        app.MapStaticAssets();
+
+        app.MapControllerRoute(
+                "default",
+                "{controller=Login}/{action=Login}/{id?}")
+            .WithStaticAssets();
+
+
+        app.Run();
+    }
 }
-
-app.UseHttpsRedirection();
-app.UseRouting();
-
-app.UseAuthorization();
-app.UseSession();
-app.MapStaticAssets();
-
-app.MapControllerRoute(
-        "default",
-        "{controller=Login}/{action=Login}/{id?}")
-    .WithStaticAssets();
-
-
-app.Run();
