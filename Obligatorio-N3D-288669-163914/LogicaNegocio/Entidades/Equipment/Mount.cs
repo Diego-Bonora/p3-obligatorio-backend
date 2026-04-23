@@ -2,19 +2,15 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Mount:Equipment
+public class Mount : Equipment
 {
-    public FrameType FrameType { get; set; }
-    public VOPayload Payload { get; set; }
-    public bool Computerized { get; set; }
-
     private Mount()
-    
+
     {
-        
     }
 
-    public Mount(FrameType frameType, VOPayload payload, bool computerized)
+    public Mount(int id, VOBrand brand, VOModel model, VOStock stock, FrameType frameType, VOPayload payload,
+        bool computerized) : base(id, brand, model, stock)
     {
         FrameType = frameType;
         Payload = payload;
@@ -22,8 +18,11 @@ public class Mount:Equipment
         Validate();
     }
 
+    public FrameType FrameType { get; set; }
+    public VOPayload Payload { get; set; }
+    public bool Computerized { get; set; }
+
     public void Validate()
     {
-        
     }
 }

@@ -2,18 +2,14 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Camera:Equipment
+public class Camera : Equipment
 {
-    public SensorType SensorType { get; set; }
-    public VOResolution Resolution { get; set; }
-    public VOPixelSize PixelSize { get; set; }
-
     private Camera()
     {
-        
     }
 
-    public Camera(SensorType sensorType, VOResolution resolution, VOPixelSize pixelSize)
+    public Camera(int id, VOBrand brand, VOModel model, VOStock stock, SensorType sensorType, VOResolution resolution,
+        VOPixelSize pixelSize) : base(id, brand, model, stock)
     {
         SensorType = sensorType;
         Resolution = resolution;
@@ -21,8 +17,11 @@ public class Camera:Equipment
         Validate();
     }
 
+    public SensorType SensorType { get; set; }
+    public VOResolution Resolution { get; set; }
+    public VOPixelSize PixelSize { get; set; }
+
     public void Validate()
     {
-        
     }
 }
