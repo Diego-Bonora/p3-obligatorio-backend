@@ -26,6 +26,9 @@ public class Program
         builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
         builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
         builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
+        builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
+        builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
+        builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
 
 
         var app = builder.Build();
