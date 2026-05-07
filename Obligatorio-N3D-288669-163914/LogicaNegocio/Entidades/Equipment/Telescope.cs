@@ -2,22 +2,14 @@ using LogicaNegocio.Excepciones;
 
 namespace LogicaNegocio.Entidades;
 
-public class Telescope:Equipment
+public class Telescope : Equipment
 {
-    public VOOpening Opening { get; set; }
-
-    public VOFocalRatio FocalRatio { get; set; }
-
-    public VOFocalDistance FocalDistance { get; set; }
-
-    public VOWeight Weight { get; set; }
-
     private Telescope()
     {
-        
     }
 
-    public Telescope(VOOpening opening, VOFocalRatio focalRatio, VOFocalDistance focalDistance, VOWeight weight)
+    public Telescope(int id, VOBrand brand, VOModel model, VOStock stock, VOOpening opening, VOFocalRatio focalRatio,
+        VOFocalDistance focalDistance, VOWeight weight) : base(id, brand, model, stock)
     {
         Opening = opening;
         FocalRatio = focalRatio;
@@ -26,8 +18,15 @@ public class Telescope:Equipment
         Validate();
     }
 
+    public VOOpening Opening { get; set; }
+
+    public VOFocalRatio FocalRatio { get; set; }
+
+    public VOFocalDistance FocalDistance { get; set; }
+
+    public VOWeight Weight { get; set; }
+
     public void Validate()
     {
-        
     }
 }

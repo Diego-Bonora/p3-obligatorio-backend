@@ -1,0 +1,149 @@
+@model AppWeb.Models.Equipment.VMEquipment
+
+@{
+    ViewData["Title"] = "Agregar Equipo";
+}
+
+<h1>Agregar Equipo</h1>
+<hr/>
+
+@{
+    var error = ViewBag.Error as string;
+}
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Add">
+            <!-- Campos comunes -->
+            <div class="form-group">
+                <label asp-for="Type" class="control-label"></label>
+                <select asp-for="Type" class="form-control" onchange="mostrarCampos()">
+                    <option value="">-- Seleccionar tipo --</option>
+                    @foreach (var type in ViewBag.Types as List<string>)
+                    {
+                        <option value="@type">@type</option>
+                    }
+                </select>
+
+            </div>
+            <div class="form-group">
+                <label asp-for="Brand" class="control-label"></label>
+                <input asp-for="Brand" class="form-control"/>
+            </div>
+            <div class="form-group">
+                <label asp-for="Model" class="control-label"></label>
+                <input asp-for="Model" class="form-control"/>
+            </div>
+            <div class="form-group">
+                <label asp-for="Stock" class="control-label"></label>
+                <input asp-for="Stock" class="form-control"/>
+            </div>
+
+            <!-- Telescope -->
+            <div id="campos-telescope" style="display:none">
+
+                <div class="form-group">
+                    <label asp-for="Opening" class="control-label"></label>
+                    <input asp-for="Opening" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="FocalRatio" class="control-label"></label>
+                    <input asp-for="FocalRatio" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="FocalDistance" class="control-label"></label>
+                    <input asp-for="FocalDistance" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Weight" class="control-label"></label>
+                    <input asp-for="Weight" class="form-control"/>
+                </div>
+            </div>
+
+            <!-- Camera -->
+            <div id="campos-camera" style="display:none">
+                <div class="form-group">
+                    <label asp-for="SensorType" class="control-label"></label>
+                    <select asp-for="SensorType" class="form-control">
+                        <option value="">-- Seleccionar sensor --</option>
+                        @foreach (var sensor in ViewBag.SensorTypes as List<string>)
+                        {
+                            <option value="@sensor">@sensor</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Resolution" class="control-label"></label>
+                    <input asp-for="Resolution" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="PixelSize" class="control-label"></label>
+                    <input asp-for="PixelSize" class="form-control"/>
+                </div>
+            </div>
+
+            <!-- Mount -->
+            <div id="campos-mount" style="display:none">
+
+                <div class="form-group">
+                    <label asp-for="FrameType" class="control-label"></label>
+                    <select asp-for="FrameType" class="form-control">
+                        <option value="">-- Seleccionar montura --</option>
+                        @foreach (var frame in ViewBag.FrameTypes as List<string>)
+                        {
+                            <option value="@frame">@frame</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Payload" class="control-label"></label>
+                    <input asp-for="Payload" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Computerized" class="control-label"></label>
+                    <input asp-for="Computerized" class="form-control"/>
+                </div>
+            </div>
+            <!-- Eyepiece -->
+            <div id="campos-eyepiece" style="display:none">
+
+                <div class="form-group">
+                    <label asp-for="Diameter" class="control-label"></label>
+                    <input asp-for="Diameter" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ViewingAngle" class="control-label"></label>
+                    <input asp-for="ViewingAngle" class="form-control"/>
+                </div>
+            </div>
+            <div class="form-group mt-2">
+                <input type="submit" value="Agregar" class="btn btn-primary"/>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function mostrarCampos() {
+            var tipo = document.getElementById('Type').value;
+
+            document.getElementById('campos-telescope').style.display = 'none';
+            document.getElementById('campos-camera').style.display = 'none';
+            document.getElementById('campos-mount').style.display = 'none';
+            document.getElementById('campos-eyepiece').style.display = 'none';
+
+            if (tipo === 'Telescope') document.getElementById('campos-telescope').style.display = 'block';
+            if (tipo === 'Camera') document.getElementById('campos-camera').style.display = 'block';
+            if (tipo === 'Mount') document.getElementById('campos-mount').style.display = 'block';
+            if (tipo === 'Eyepiece') document.getElementById('campos-eyepiece').style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', mostrarCampos);
+    </script>
+}

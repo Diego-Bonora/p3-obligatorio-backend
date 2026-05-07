@@ -1,5 +1,7 @@
 using Infraestructura.ListaMemoria;
+using LogicaAplicacion.CasosUso.Equipment;
 using LogicaAplicacion.CasosUso.User;
+using LogicaAplicacion.Dtos.Equipment;
 using LogicaAplicacion.Dtos.User;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
@@ -18,10 +20,16 @@ public class Program
 // Contenedor de inyeccion de dependencias
 //Inyeccion a los repositorios
         builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
-
+        builder.Services.AddScoped<IRepositorioEquipment, RepositorioEquipment>();
 //Inyeccion a los Casos de uso
         builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
         builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
+        builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
+        builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
+        builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
+        builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
+        builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
+
 
         var app = builder.Build();
 
