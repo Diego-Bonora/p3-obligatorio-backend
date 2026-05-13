@@ -1,4 +1,5 @@
 using Infraestructura.Acceso_a_Datos.EF;
+using Libreria.Infraestuctura.AccesoDatos.EF;
 using LogicaAplicacion.CasosUso.Equipment;
 using LogicaAplicacion.CasosUso.User;
 using LogicaAplicacion.Dtos.Equipment;
@@ -31,13 +32,21 @@ public class Program
         builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
         builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
 
+        builder.Services.AddScoped<SeedData>();
+
         builder.Services.AddDbContext<Context>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("ContexBD")));
 
-
         var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+        if (app.Environment.IsDevelopment())
+            using (var scope = app.Services.CreateScope())
+            {
+                var seeder = scope.ServiceProvider.GetRequiredService<SeedData>();
+                seeder.Run();
+            }
+
+        // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {
             app.UseExceptionHandler("/Home/Error");
