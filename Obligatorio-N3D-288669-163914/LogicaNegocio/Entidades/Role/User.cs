@@ -21,13 +21,13 @@ public abstract class User
         Validate();
     }
 
-    public int Id { get; set; }
-    public VOName Name { get; set; }
-    public VOLastName LastName { get; set; }
-    public VOPhone Phone { get; set; }
-    public VOEmail Email { get; set; }
-    public VOPassword Password { get; set; }
-    public VOUsername Username { get; set; }
+    public int Id { get; private set; }
+    public VOName Name { get; private set; }
+    public VOLastName LastName { get; private set; }
+    public VOPhone Phone { get; private set; }
+    public VOEmail Email { get; private set; }
+    public VOPassword Password { get; private set; }
+    public VOUsername Username { get; private set; }
 
     public void Validate()
     {

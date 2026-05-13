@@ -4,14 +4,8 @@ namespace LogicaNegocio.Entidades;
 
 public abstract class Equipment
 {
-    public int Id { get; set; }
-    public VOBrand Brand { get; set; }
-    public VOModel Model { get; set; }
-    public VOStock Stock { get; set; }
-
     protected Equipment()
     {
-        
     }
 
     public Equipment(int id, VOBrand brand, VOModel model, VOStock stock)
@@ -23,9 +17,12 @@ public abstract class Equipment
         Validate();
     }
 
+    public int Id { get; private set; }
+    public VOBrand Brand { get; private set; }
+    public VOModel Model { get; private set; }
+    public VOStock Stock { get; private set; }
+
     public void Validate()
     {
-        
     }
-    
 }

@@ -2,14 +2,8 @@ namespace LogicaNegocio.Entidades;
 
 public class Booking
 {
-    public int Id { get; set; }
-    public VODate ObservationDate { get; set; }
-    public Loan Loan { get; set; }
-    public CelestialObject CelestialObject { get; set; }
-
     private Booking()
     {
-        
     }
 
     public Booking(int id, VODate observationDate, Loan loan, CelestialObject celestialObject)
@@ -21,8 +15,12 @@ public class Booking
         Validate();
     }
 
+    public int Id { get; private set; }
+    public VODate ObservationDate { get; private set; }
+    public Loan Loan { get; private set; }
+    public CelestialObject CelestialObject { get; private set; }
+
     public void Validate()
     {
-        
     }
 }

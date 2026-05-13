@@ -18,9 +18,9 @@ public class Mount : Equipment
         Validate();
     }
 
-    public FrameType FrameType { get; set; }
-    public VOPayload Payload { get; set; }
-    public bool Computerized { get; set; }
+    public FrameType FrameType { get; private set; }
+    public VOPayload Payload { get; private set; }
+    public bool Computerized { get; private set; }
 
     public void Validate()
     {

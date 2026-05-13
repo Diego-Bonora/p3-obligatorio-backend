@@ -16,9 +16,9 @@ public class Eyepiece : Equipment
         Validate();
     }
 
-    public VODiameter Diameter { get; set; }
+    public VODiameter Diameter { get; private set; }
 
-    public VOViewingAngle ViewingAngle { get; set; }
+    public VOViewingAngle ViewingAngle { get; private set; }
 
     public void Validate()
     {

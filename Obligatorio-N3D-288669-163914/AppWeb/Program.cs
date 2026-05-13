@@ -1,10 +1,11 @@
-using Infraestructura.ListaMemoria;
+using Infraestructura.Acceso_a_Datos.EF;
 using LogicaAplicacion.CasosUso.Equipment;
 using LogicaAplicacion.CasosUso.User;
 using LogicaAplicacion.Dtos.Equipment;
 using LogicaAplicacion.Dtos.User;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
+using Microsoft.EntityFrameworkCore;
 
 namespace AppWeb;
 
@@ -29,6 +30,9 @@ public class Program
         builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
         builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
         builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
+
+        builder.Services.AddDbContext<Context>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("ContexBD")));
 
 
         var app = builder.Build();

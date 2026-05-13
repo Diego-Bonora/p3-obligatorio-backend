@@ -2,22 +2,22 @@ namespace LogicaNegocio.Entidades.Audit;
 
 public class Audit
 {
-    public int Id { get; set; }
-    public VODate Date { get; set; }
-    public String Action { get; set; }
-    public String Type { get; set; }
-    public String User { get; set; }
-
-    public Audit(int id, VODate date, String action,  String type,   String user)
+    public Audit(int id, VODate date, string action, string type, string user)
     {
         Id = id;
         Date = date;
         Action = action;
         Type = Type;
         User = user;
-        
-        
     }
 
-    private Audit(){ }
+    private Audit()
+    {
+    }
+
+    public int Id { get; private set; }
+    public VODate Date { get; private set; }
+    public string Action { get; private set; }
+    public string Type { get; }
+    public string User { get; private set; }
 }
