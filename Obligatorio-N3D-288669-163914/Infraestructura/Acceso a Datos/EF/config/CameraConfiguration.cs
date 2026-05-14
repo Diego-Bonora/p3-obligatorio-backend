@@ -11,6 +11,5 @@ public class CameraConfiguration : IEntityTypeConfiguration<Camera>
         builder.OwnsOne(c => c.Resolution,
             VOResolution => VOResolution.Property(x => x.Value).HasColumnName("Resolution"));
         builder.OwnsOne(c => c.PixelSize, VOPixelSize => VOPixelSize.Property(x => x.Value).HasColumnName("PixelSize"));
-        builder.HasOne(c => c.SensorType).WithMany().HasForeignKey("SensorTypeId");
     }
 }

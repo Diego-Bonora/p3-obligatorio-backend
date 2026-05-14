@@ -17,6 +17,7 @@ public class Loan
         Mount = mount;
         Camera = camera;
         Eyepiece = eyepiece;
+        Status = new OnLoan(0);
         Validate();
     }
 
@@ -28,6 +29,7 @@ public class Loan
     public Equipment Mount { get; private set; }
     public Equipment Camera { get; private set; }
     public Equipment Eyepiece { get; private set; }
+    public Status Status { get; private set; }
 
     public void Validate()
     {

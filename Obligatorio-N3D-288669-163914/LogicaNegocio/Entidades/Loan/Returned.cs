@@ -1,11 +1,8 @@
 namespace LogicaNegocio.Entidades;
 
-public class Returned:Status
+public class Returned : Status
 {
-    protected Returned()
-    {
-    
-    }
-    
-    
+    private Returned() { }
+
+    public Returned(int id) : base(id) { }
 }

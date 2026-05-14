@@ -12,7 +12,6 @@ public class RepositorioEquipment : IRepositorioEquipment
         _context = context;
     }
 
-
     public void Add(Equipment obj)
     {
         _context.Equipments.Add(obj);

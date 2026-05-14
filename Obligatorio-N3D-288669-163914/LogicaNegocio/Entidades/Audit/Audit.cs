@@ -1,4 +1,4 @@
-namespace LogicaNegocio.Entidades.Audit;
+namespace LogicaNegocio.Entidades;
 
 public class Audit
 {
