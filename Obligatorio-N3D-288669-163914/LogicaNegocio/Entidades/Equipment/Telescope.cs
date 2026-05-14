@@ -18,13 +18,13 @@ public class Telescope : Equipment
         Validate();
     }
 
-    public VOOpening Opening { get; set; }
+    public VOOpening Opening { get; private set; }
 
-    public VOFocalRatio FocalRatio { get; set; }
+    public VOFocalRatio FocalRatio { get; private set; }
 
-    public VOFocalDistance FocalDistance { get; set; }
+    public VOFocalDistance FocalDistance { get; private set; }
 
-    public VOWeight Weight { get; set; }
+    public VOWeight Weight { get; private set; }
 
     public void Validate()
     {

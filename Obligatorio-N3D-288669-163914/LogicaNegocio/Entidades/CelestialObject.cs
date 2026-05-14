@@ -4,12 +4,9 @@ namespace LogicaNegocio.Entidades;
 
 public class CelestialObject
 {
-    public int Id { get; set; }
-    public VOName Name { get; set; }
-    public VOType Type { get; set; }
-    public VOApparentMagnitude ApparentMagnitude { get; set; }
-
-    private CelestialObject() { }
+    private CelestialObject()
+    {
+    }
 
     public CelestialObject(int id, VOName name, VOType type, VOApparentMagnitude apparentMagnitude)
     {
@@ -20,8 +17,12 @@ public class CelestialObject
         Validate();
     }
 
+    public int Id { get; private set; }
+    public VOName Name { get; private set; }
+    public VOType Type { get; private set; }
+    public VOApparentMagnitude ApparentMagnitude { get; set; }
+
     public void Validate()
     {
-        
     }
 }

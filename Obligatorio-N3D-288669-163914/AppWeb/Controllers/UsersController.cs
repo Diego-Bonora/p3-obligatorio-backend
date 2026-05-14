@@ -41,7 +41,7 @@ public class UsersController : Controller
         {
             ViewBag.Roles = new List<string> { "Administrator", "Coordinator", "Member" };
             ViewBag.Error = ex.Message;
-            return View(User);
+            return View(vm);
         }
     }
 }
