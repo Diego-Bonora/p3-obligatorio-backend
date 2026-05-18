@@ -2,20 +2,16 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOFocalDistance
 {
-    public double? Value { get; private set; }
-
-    public VOFocalDistance(double? value)
+    public VOFocalDistance(double value)
     {
         Value = value;
         Validate();
     }
 
+    public double Value { get; }
+
     private void Validate()
     {
-        if (Value < 0)
-        {
-            throw new FocalDistanceInvalidException();
-        }
+        if (Value < 0) throw new FocalDistanceInvalidException();
     }
-    
 }

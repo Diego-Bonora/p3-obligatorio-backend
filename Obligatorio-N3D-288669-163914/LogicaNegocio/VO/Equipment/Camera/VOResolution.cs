@@ -2,19 +2,16 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOResolution
 {
-    public double? Value { get; private set; }
-
-    public VOResolution(double? value)
+    public VOResolution(double value)
     {
         Value = value;
         Validate();
     }
 
+    public double Value { get; }
+
     private void Validate()
     {
-        if (Value < 0)
-        {
-            throw new ResolutionInvalidException();
-        }
+        if (Value < 0) throw new ResolutionInvalidException();
     }
 }

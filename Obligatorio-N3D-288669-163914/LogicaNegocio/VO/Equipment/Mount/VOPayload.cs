@@ -2,19 +2,16 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOPayload
 {
-    public double? Value { get; private set; }
-
-    public VOPayload(double? value)
+    public VOPayload(double value)
     {
         Value = value;
         Validate();
     }
 
+    public double Value { get; }
+
     private void Validate()
     {
-        if (Value < 0)
-        {
-            throw new PayloadInvalidException();
-        }
+        if (Value < 0) throw new PayloadInvalidException();
     }
 }

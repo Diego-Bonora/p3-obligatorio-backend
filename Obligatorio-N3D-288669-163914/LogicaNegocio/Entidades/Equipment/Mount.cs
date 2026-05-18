@@ -10,7 +10,7 @@ public class Mount : Equipment
     }
 
     public Mount(int id, VOBrand brand, VOModel model, VOStock stock, FrameType frameType, VOPayload payload,
-        bool?computerized) : base(id, brand, model, stock)
+        bool? computerized) : base(id, brand, model, stock)
     {
         FrameType = frameType;
         Payload = payload;
@@ -19,7 +19,7 @@ public class Mount : Equipment
     }
 
     public FrameType FrameType { get; private set; }
-    public VOPayload Payload { get; private set; }
+    public VOPayload Payload { get; }
     public bool? Computerized { get; private set; }
 
     public void Validate()
