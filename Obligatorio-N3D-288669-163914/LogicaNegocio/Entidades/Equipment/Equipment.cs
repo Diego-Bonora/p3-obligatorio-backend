@@ -22,6 +22,9 @@ public abstract class Equipment
     public VOModel Model { get; private set; }
     public VOStock Stock { get; private set; }
 
+    public void DecrementStock() => Stock = new VOStock(Stock.Value - 1);
+    public void IncrementStock() => Stock = new VOStock(Stock.Value + 1);
+
     public void Validate()
     {
     }

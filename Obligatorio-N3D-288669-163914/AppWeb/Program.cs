@@ -1,8 +1,10 @@
 using Infraestructura.Acceso_a_Datos.EF;
 using Libreria.Infraestuctura.AccesoDatos.EF;
 using LogicaAplicacion.CasosUso.Equipment;
+using LogicaAplicacion.CasosUso.Loan;
 using LogicaAplicacion.CasosUso.User;
 using LogicaAplicacion.Dtos.Equipment;
+using LogicaAplicacion.Dtos.Loan;
 using LogicaAplicacion.Dtos.User;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
@@ -23,11 +25,14 @@ public class Program
 //Inyeccion a los repositorios
         builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
         builder.Services.AddScoped<IRepositorioEquipment, RepositorioEquipment>();
+        builder.Services.AddScoped<IRepositorioLoan, RepositorioLoan>();
 //Inyeccion a los Casos de uso
         builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
         builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
         builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
+        builder.Services.AddScoped<ICUAdd<AddLoanDto>, AddLoan>();
         builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
+        builder.Services.AddScoped<ICUGetAll<ListMemberDto>, GetAllMembers>();
         builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
         builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
         builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
