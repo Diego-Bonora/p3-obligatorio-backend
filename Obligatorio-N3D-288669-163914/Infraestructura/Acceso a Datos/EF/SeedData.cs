@@ -17,6 +17,8 @@ public class SeedData
     {
         if (!_context.Users.Any())
             CreateUsers();
+        if (!_context.Equipments.Any())
+            CreateEquipments();
     }
 
     private void CreateUsers()
@@ -54,6 +56,85 @@ public class SeedData
         _context.Users.Add(admin);
         _context.Users.Add(coordinator);
         _context.Users.Add(member);
+        _context.SaveChanges();
+    }
+
+    private void CreateEquipments()
+    {
+        // --- Telescopios ---
+        // Liviano: compatible con monturas de payload >= 5.4 kg
+        var telescopioLiviano = new Telescope(0,
+            new VOBrand("Celestron"), new VOModel("NexStar 8SE"),
+            new VOStock(2),
+            new VOOpening(203), new VOFocalRatio("f/10"),
+            new VOFocalDistance(2032), new VOWeight(5.4));
+
+        // Pesado: solo compatible con montura de alto payload
+        var telescopioPesado = new Telescope(0,
+            new VOBrand("Sky-Watcher"), new VOModel("Flextube 300P"),
+            new VOStock(1),
+            new VOOpening(300), new VOFocalRatio("f/5"),
+            new VOFocalDistance(1500), new VOWeight(16));
+
+        // Sin stock: para probar error de disponibilidad
+        var telescopioSinStock = new Telescope(0,
+            new VOBrand("Orion"), new VOModel("SpaceProbe 3"),
+            new VOStock(0),
+            new VOOpening(76), new VOFocalRatio("f/9.2"),
+            new VOFocalDistance(700), new VOWeight(1.5));
+
+        // --- Monturas ---
+        // Ecuatorial de alto payload: compatible con todos los telescopios y con cámara
+        var monturaEcuatorialAlta = new Mount(0,
+            new VOBrand("Sky-Watcher"), new VOModel("EQ6-R Pro"),
+            new VOStock(2),
+            new Equatorial(), new VOPayload(20), true);
+
+        // Ecuatorial de bajo payload: solo compatible con telescopio liviano
+        var monturaEcuatorialBaja = new Mount(0,
+            new VOBrand("iOptron"), new VOModel("CEM25P"),
+            new VOStock(1),
+            new Equatorial(), new VOPayload(11), true);
+
+        // AltAzimutal: no permite usar cámara
+        var monturaAltAzimutal = new Mount(0,
+            new VOBrand("Sky-Watcher"), new VOModel("AZ-GTi"),
+            new VOStock(1),
+            new Alt_azimuth(), new VOPayload(5), true);
+
+        // Sin stock: para probar error de disponibilidad
+        var monturaSinStock = new Mount(0,
+            new VOBrand("Celestron"), new VOModel("AVX"),
+            new VOStock(0),
+            new Equatorial(), new VOPayload(13), true);
+
+        // --- Cámaras ---
+        var camaraDisponible = new Camera(0,
+            new VOBrand("ZWO"), new VOModel("ASI294MC Pro"),
+            new VOStock(2),
+            new CMOS(), new VOResolution(11.7), new VOPixelSize(4.63));
+
+        var camaraSinStock = new Camera(0,
+            new VOBrand("ZWO"), new VOModel("ASI120MM"),
+            new VOStock(0),
+            new CMOS(), new VOResolution(1.2), new VOPixelSize(3.75));
+
+        // --- Oculares ---
+        var ocularDisponible = new Eyepiece(0,
+            new VOBrand("Explore Scientific"), new VOModel("82 Series 24mm"),
+            new VOStock(3),
+            new VODiameter(24.5), new VOViewingAngle(82));
+
+        var ocularSinStock = new Eyepiece(0,
+            new VOBrand("Baader"), new VOModel("Hyperion 8mm"),
+            new VOStock(0),
+            new VODiameter(8), new VOViewingAngle(68));
+
+        _context.Equipments.AddRange(
+            telescopioLiviano, telescopioPesado, telescopioSinStock,
+            monturaEcuatorialAlta, monturaEcuatorialBaja, monturaAltAzimutal, monturaSinStock,
+            camaraDisponible, camaraSinStock,
+            ocularDisponible, ocularSinStock);
         _context.SaveChanges();
     }
 }

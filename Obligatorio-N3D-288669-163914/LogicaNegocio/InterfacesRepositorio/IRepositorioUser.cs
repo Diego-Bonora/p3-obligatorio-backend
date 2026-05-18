@@ -4,5 +4,7 @@ namespace LogicaNegocio.InterfacesRepositorio;
 
 public interface IRepositorioUser:
     IRepositorioGetByUsername<User>,
-    IRepositorioAdd<User>
+    IRepositorioAdd<User>,
+    IRepositorioGetAll<User>,
+    IRepositorioGetById<User>
 { }
