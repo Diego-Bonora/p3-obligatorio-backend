@@ -2,9 +2,9 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOOpening
 {
-    public double Value { get; private set; }
+    public double? Value { get; private set; }
 
-    public VOOpening(double value)
+    public VOOpening(double? value)
     {
         Value = value;
         Validate();

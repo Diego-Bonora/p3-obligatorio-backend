@@ -1,12 +1,32 @@
+using LogicaAplicacion.Dtos.User;
+using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers;
 
-public class UsersController : Controller
+[Route("api/v1/[controller]")]
+[ApiController]
+public class UsersController : ControllerBase
 {
-    // GET
-    public IActionResult Index()
+    private readonly ICUAdd<AddUserDto> _add;
+
+    public UsersController(ICUAdd<AddUserDto> add)
     {
-        return View();
+        _add = add;
+    }
+
+    [HttpPost]
+    public IActionResult Create(AddUserDto dto)
+    {
+        try
+        {
+            _add.Ejecutar(new AddUserDto(0, dto.Name, dto.LastName, dto.Phone, dto.Email, dto.Password, dto.Username,
+                dto.Role));
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 }

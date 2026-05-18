@@ -2,9 +2,9 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOPixelSize
 {
-    public double Value { get; private set; }
+    public double? Value { get; private set; }
 
-    public VOPixelSize(double value)
+    public VOPixelSize(double? value)
     {
         Value = value;
         Validate();

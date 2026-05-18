@@ -1,18 +1,52 @@
+using Infraestructura.Acceso_a_Datos.EF;
+using Libreria.Infraestuctura.AccesoDatos.EF;
+using LogicaAplicacion.CasosUso.Equipment;
+using LogicaAplicacion.CasosUso.User;
+using LogicaAplicacion.Dtos.Equipment;
+using LogicaAplicacion.Dtos.User;
+using LogicaNegocio.InterfacesCasoDeUso;
+using LogicaNegocio.InterfacesRepositorio;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Contenedor de inyeccion de dependencias
+//Inyeccion a los repositorios
+builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
+builder.Services.AddScoped<IRepositorioEquipment, RepositorioEquipment>();
+//Inyeccion a los Casos de uso
+builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
+builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
+builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
+builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
+builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
+builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
+builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
+
+builder.Services.AddScoped<SeedData>();
+
+builder.Services.AddDbContext<Context>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ContexBD")));
+
+var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
+    using var scope = app.Services.CreateScope();
+    var seeder = scope.ServiceProvider.GetRequiredService<SeedData>();
+    seeder.Run();
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
 
 var summaries = new[]
 {
@@ -35,7 +69,7 @@ app.MapGet("/weatherforecast", () =>
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }

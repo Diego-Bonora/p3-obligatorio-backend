@@ -2,9 +2,9 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOWeight
 {
-    public double Value { get; private set; }
+    public double? Value { get; private set; }
 
-    public VOWeight(double value)
+    public VOWeight(double? value)
     {
         Value = value;
         Validate();

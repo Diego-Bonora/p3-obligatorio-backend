@@ -2,9 +2,9 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOViewingAngle
 {
-    public double Value { get; private set; }
+    public double? Value { get; private set; }
 
-    public VOViewingAngle(double value)
+    public VOViewingAngle(double? value)
     {
         Value = value;
         Validate();

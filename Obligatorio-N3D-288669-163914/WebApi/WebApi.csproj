@@ -8,6 +8,21 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5"/>
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Areas\LoginController\Controllers\" />
+        <Folder Include="Areas\LoginController\Data\" />
+        <Folder Include="Areas\LoginController\Models\" />
+        <Folder Include="Areas\LoginController\Views\" />
+        <Folder Include="Controllers\"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Infraestructura\Infraestructura.csproj"/>
+        <ProjectReference Include="..\LogicaAplicacion\LogicaAplicacion.csproj"/>
+        <ProjectReference Include="..\LogicaNegocio\LogicaNegocio.csproj"/>
     </ItemGroup>
 
 </Project>

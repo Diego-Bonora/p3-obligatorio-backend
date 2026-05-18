@@ -2,9 +2,9 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOFocalDistance
 {
-    public double Value { get; private set; }
+    public double? Value { get; private set; }
 
-    public VOFocalDistance(double value)
+    public VOFocalDistance(double? value)
     {
         Value = value;
         Validate();

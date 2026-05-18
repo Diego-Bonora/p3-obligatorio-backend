@@ -2,9 +2,9 @@ namespace LogicaNegocio.Excepciones;
 
 public record VODiameter
 {
-    public double Value { get; private set; }
+    public double? Value { get; private set; }
 
-    public VODiameter(double value)
+    public VODiameter(double? value)
     {
         Value = value;
         Validate();
