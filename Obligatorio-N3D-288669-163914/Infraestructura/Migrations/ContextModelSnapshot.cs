@@ -133,10 +133,10 @@ namespace Infraestructura.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CameraId")
+                    b.Property<int?>("CameraId")
                         .HasColumnType("int");
 
-                    b.Property<int>("EyepieceId")
+                    b.Property<int?>("EyepieceId")
                         .HasColumnType("int");
 
                     b.Property<int>("MemberId")
@@ -359,7 +359,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("AuditId");
 
-                            b1.ToTable("Audits", (string)null);
+                            b1.ToTable("Audits");
 
                             b1.WithOwner()
                                 .HasForeignKey("AuditId");
@@ -394,7 +394,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("BookingId");
 
-                            b1.ToTable("Bookings", (string)null);
+                            b1.ToTable("Bookings");
 
                             b1.WithOwner()
                                 .HasForeignKey("BookingId");
@@ -410,23 +410,6 @@ namespace Infraestructura.Migrations
 
             modelBuilder.Entity("LogicaNegocio.Entidades.CelestialObject", b =>
                 {
-                    b.OwnsOne("LogicaNegocio.Excepciones.VOApparentMagnitude", "ApparentMagnitude", b1 =>
-                        {
-                            b1.Property<int>("CelestialObjectId")
-                                .HasColumnType("int");
-
-                            b1.Property<double>("Value")
-                                .HasColumnType("float")
-                                .HasColumnName("ApparentMagnitude");
-
-                            b1.HasKey("CelestialObjectId");
-
-                            b1.ToTable("CelestialObjects", (string)null);
-
-                            b1.WithOwner()
-                                .HasForeignKey("CelestialObjectId");
-                        });
-
                     b.OwnsOne("LogicaNegocio.Excepciones.VOName", "Name", b1 =>
                         {
                             b1.Property<int>("CelestialObjectId")
@@ -439,7 +422,24 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("CelestialObjectId");
 
-                            b1.ToTable("CelestialObjects", (string)null);
+                            b1.ToTable("CelestialObjects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CelestialObjectId");
+                        });
+
+                    b.OwnsOne("LogicaNegocio.Excepciones.VOApparentMagnitude", "ApparentMagnitude", b1 =>
+                        {
+                            b1.Property<int>("CelestialObjectId")
+                                .HasColumnType("int");
+
+                            b1.Property<double>("Value")
+                                .HasColumnType("float")
+                                .HasColumnName("ApparentMagnitude");
+
+                            b1.HasKey("CelestialObjectId");
+
+                            b1.ToTable("CelestialObjects");
 
                             b1.WithOwner()
                                 .HasForeignKey("CelestialObjectId");
@@ -457,7 +457,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("CelestialObjectId");
 
-                            b1.ToTable("CelestialObjects", (string)null);
+                            b1.ToTable("CelestialObjects");
 
                             b1.WithOwner()
                                 .HasForeignKey("CelestialObjectId");
@@ -487,7 +487,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("EquipmentId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("EquipmentId");
@@ -505,7 +505,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("EquipmentId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("EquipmentId");
@@ -522,7 +522,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("EquipmentId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("EquipmentId");
@@ -540,17 +540,15 @@ namespace Infraestructura.Migrations
 
             modelBuilder.Entity("LogicaNegocio.Entidades.Loan", b =>
                 {
-                    b.HasOne("LogicaNegocio.Entidades.Equipment", "Camera")
+                    b.HasOne("LogicaNegocio.Entidades.Camera", "Camera")
                         .WithMany()
                         .HasForeignKey("CameraId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("LogicaNegocio.Entidades.Equipment", "Eyepiece")
+                    b.HasOne("LogicaNegocio.Entidades.Eyepiece", "Eyepiece")
                         .WithMany()
                         .HasForeignKey("EyepieceId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("LogicaNegocio.Entidades.Member", "Member")
                         .WithMany()
@@ -558,7 +556,7 @@ namespace Infraestructura.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("LogicaNegocio.Entidades.Equipment", "Mount")
+                    b.HasOne("LogicaNegocio.Entidades.Mount", "Mount")
                         .WithMany()
                         .HasForeignKey("MountId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -570,7 +568,7 @@ namespace Infraestructura.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("LogicaNegocio.Entidades.Equipment", "Telescope")
+                    b.HasOne("LogicaNegocio.Entidades.Telescope", "Telescope")
                         .WithMany()
                         .HasForeignKey("TelescopeId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -587,7 +585,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("LoanId");
 
-                            b1.ToTable("Loans", (string)null);
+                            b1.ToTable("Loans");
 
                             b1.WithOwner()
                                 .HasForeignKey("LoanId");
@@ -604,7 +602,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("LoanId");
 
-                            b1.ToTable("Loans", (string)null);
+                            b1.ToTable("Loans");
 
                             b1.WithOwner()
                                 .HasForeignKey("LoanId");
@@ -631,6 +629,24 @@ namespace Infraestructura.Migrations
 
             modelBuilder.Entity("LogicaNegocio.Entidades.User", b =>
                 {
+                    b.OwnsOne("LogicaNegocio.Excepciones.VOName", "Name", b1 =>
+                        {
+                            b1.Property<int>("UserId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)")
+                                .HasColumnName("Name");
+
+                            b1.HasKey("UserId");
+
+                            b1.ToTable("Users");
+
+                            b1.WithOwner()
+                                .HasForeignKey("UserId");
+                        });
+
                     b.OwnsOne("LogicaNegocio.Excepciones.VOEmail", "Email", b1 =>
                         {
                             b1.Property<int>("UserId")
@@ -643,7 +659,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("UserId");
 
-                            b1.ToTable("Users", (string)null);
+                            b1.ToTable("Users");
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
@@ -661,25 +677,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("UserId");
 
-                            b1.ToTable("Users", (string)null);
-
-                            b1.WithOwner()
-                                .HasForeignKey("UserId");
-                        });
-
-                    b.OwnsOne("LogicaNegocio.Excepciones.VOName", "Name", b1 =>
-                        {
-                            b1.Property<int>("UserId")
-                                .HasColumnType("int");
-
-                            b1.Property<string>("Value")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("Name");
-
-                            b1.HasKey("UserId");
-
-                            b1.ToTable("Users", (string)null);
+                            b1.ToTable("Users");
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
@@ -697,7 +695,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("UserId");
 
-                            b1.ToTable("Users", (string)null);
+                            b1.ToTable("Users");
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
@@ -715,7 +713,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("UserId");
 
-                            b1.ToTable("Users", (string)null);
+                            b1.ToTable("Users");
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
@@ -733,7 +731,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("UserId");
 
-                            b1.ToTable("Users", (string)null);
+                            b1.ToTable("Users");
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
@@ -777,7 +775,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("CameraId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("CameraId");
@@ -794,7 +792,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("CameraId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("CameraId");
@@ -822,7 +820,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("EyepieceId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("EyepieceId");
@@ -839,7 +837,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("EyepieceId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("EyepieceId");
@@ -871,7 +869,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("MountId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("MountId");
@@ -896,7 +894,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("TelescopeId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("TelescopeId");
@@ -908,13 +906,12 @@ namespace Infraestructura.Migrations
                                 .HasColumnType("int");
 
                             b1.Property<string>("Value")
-                                .IsRequired()
                                 .HasColumnType("nvarchar(max)")
                                 .HasColumnName("FocalRatio");
 
                             b1.HasKey("TelescopeId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("TelescopeId");
@@ -931,7 +928,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("TelescopeId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("TelescopeId");
@@ -948,7 +945,7 @@ namespace Infraestructura.Migrations
 
                             b1.HasKey("TelescopeId");
 
-                            b1.ToTable("Equipments", (string)null);
+                            b1.ToTable("Equipments");
 
                             b1.WithOwner()
                                 .HasForeignKey("TelescopeId");

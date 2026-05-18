@@ -19,14 +19,13 @@ public class Telescope : Equipment
     }
 
     public VOOpening Opening { get; private set; }
-
     public VOFocalRatio FocalRatio { get; private set; }
-
     public VOFocalDistance FocalDistance { get; private set; }
-
     public VOWeight Weight { get; private set; }
 
     public void Validate()
     {
+        if (string.IsNullOrWhiteSpace(FocalRatio?.Value))
+            throw new FocalRatioInvalidException("La relación focal no puede estar vacía.");
     }
 }

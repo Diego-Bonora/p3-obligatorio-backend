@@ -22,4 +22,14 @@ public class RepositorioUser : IRepositorioUser
     {
         return _context.Users.FirstOrDefault(u => u.Username.Value == username);
     }
+
+    public IEnumerable<User> GetAll()
+    {
+        return _context.Users.ToList();
+    }
+
+    public User? GetById(int id)
+    {
+        return _context.Users.FirstOrDefault(u => u.Id == id);
+    }
 }

@@ -36,12 +36,16 @@
                                 <a class="nav-link text-dark" asp-controller="Users" asp-action="Add">Alta usuarios</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Equipment" asp-action="Add">Agregar
-                                    Equipo</a>
+                                <a class="nav-link text-dark" asp-controller="Equipment" asp-action="Add">Agregar Equipo</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Equipment" asp-action="Index">Ver
-                                    Equipos</a>
+                                <a class="nav-link text-dark" asp-controller="Equipment" asp-action="Index">Ver Equipos</a>
+                            </li>
+                        }
+                        @if (Context.Session.GetString("Role") == "Coordinator")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Loan" asp-action="Add">Nuevo Préstamo</a>
                             </li>
                         }
                     }

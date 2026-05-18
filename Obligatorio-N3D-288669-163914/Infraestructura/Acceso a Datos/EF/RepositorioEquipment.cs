@@ -30,7 +30,10 @@ public class RepositorioEquipment : IRepositorioEquipment
 
     public Equipment? GetById(int id)
     {
-        return _context.Equipments.FirstOrDefault(e => e.Id == id);
+        var equipment = _context.Equipments.FirstOrDefault(e => e.Id == id);
+        if (equipment is Mount mount)
+            _context.Entry(mount).Reference(m => m.FrameType).Load();
+        return equipment;
     }
 
     public void Update(Equipment obj)
