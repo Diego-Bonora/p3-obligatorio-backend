@@ -1,6 +1,5 @@
 using LogicaAplicacion.Dtos.Equipment;
 using LogicaAplicacion.Mappers;
-using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
 
@@ -18,8 +17,6 @@ public class GetEquipmentById : ICUGetById<EditEquipmentDto>
     public EditEquipmentDto Ejecutar(int id)
     {
         var equipment = _repo.GetById(id);
-        if (equipment == null)
-            throw new EquipmentNotFoundException("No se encontró el equipo");
         return EquipmentMapper.ToEditDto(equipment);
     }
 }

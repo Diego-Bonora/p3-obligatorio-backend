@@ -1,3 +1,4 @@
+using Infraestructura.Acceso_a_Datos.EF.Excepciones;
 using LogicaNegocio.Entidades;
 using LogicaNegocio.InterfacesRepositorio;
 
@@ -31,6 +32,8 @@ public class RepositorioEquipment : IRepositorioEquipment
     public Equipment? GetById(int id)
     {
         var equipment = _context.Equipments.FirstOrDefault(e => e.Id == id);
+        if (equipment == null)
+            throw new NotFoundException($"El equipo con id {id} no encontrado");
         if (equipment is Mount mount)
             _context.Entry(mount).Reference(m => m.FrameType).Load();
         return equipment;
@@ -45,10 +48,9 @@ public class RepositorioEquipment : IRepositorioEquipment
     public void Delete(int id)
     {
         var equipo = _context.Equipments.FirstOrDefault(e => e.Id == id);
-        if (equipo != null)
-        {
-            _context.Equipments.Remove(equipo);
-            _context.SaveChanges();
-        }
+        if (equipo == null)
+            throw new NotFoundException($"El equipo con id {id} no encontrado");
+        _context.Equipments.Remove(equipo);
+        _context.SaveChanges();
     }
 }

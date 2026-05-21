@@ -15,7 +15,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+// Servicios                                                                                                                                                                                                                     
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 
 // Contenedor de inyeccion de dependencias
@@ -42,10 +44,12 @@ builder.Services.AddDbContext<Context>(options =>
 var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
+    app.UseSwagger();
+    app.UseSwaggerUI();
+
     using var scope = app.Services.CreateScope();
     var seeder = scope.ServiceProvider.GetRequiredService<SeedData>();
     seeder.Run();
-    app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();

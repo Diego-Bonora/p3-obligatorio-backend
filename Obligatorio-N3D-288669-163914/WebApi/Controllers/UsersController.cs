@@ -1,4 +1,6 @@
+using Infraestructura.Excepciones;
 using LogicaAplicacion.Dtos.User;
+using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +18,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Create(AddUserDto dto)
+    public IActionResult Add([FromBody] AddUserDto dto)
     {
         try
         {
@@ -24,9 +26,17 @@ public class UsersController : ControllerBase
                 dto.Role));
             return Ok();
         }
-        catch (Exception ex)
+        catch (InfraestructuraExcepcion ex)
+        {
+            return StatusCode(ex.StatusCode(), ex.Error());
+        }
+        catch (LogicaNegocioException ex)
         {
             return BadRequest(ex.Message);
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, new Error(500, "Error interno del servidor"));
         }
     }
 }

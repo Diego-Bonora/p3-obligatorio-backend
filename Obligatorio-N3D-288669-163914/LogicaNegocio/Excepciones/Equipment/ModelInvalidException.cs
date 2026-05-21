@@ -5,6 +5,6 @@ namespace LogicaNegocio.Excepciones
 	{
 	    public ModelInvalidException() { }
 
-    	public ModelInvalidException(string? message) { }
+    	public ModelInvalidException(string? message) : base(message) { }
 	}
 }
