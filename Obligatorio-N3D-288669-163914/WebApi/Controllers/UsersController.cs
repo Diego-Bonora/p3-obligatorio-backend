@@ -24,7 +24,7 @@ public class UsersController : ControllerBase
         {
             _add.Ejecutar(new AddUserDto(0, dto.Name, dto.LastName, dto.Phone, dto.Email, dto.Password, dto.Username,
                 dto.Role));
-            return Ok();
+            return StatusCode(201,"Usuario creado correctamente");
         }
         catch (InfraestructuraExcepcion ex)
         {

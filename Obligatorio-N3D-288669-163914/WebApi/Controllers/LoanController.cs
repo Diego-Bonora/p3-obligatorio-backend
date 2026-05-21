@@ -28,7 +28,7 @@ public class LoanController : ControllerBase
         try
         {
             _addLoan.Ejecutar(dto);
-            return Ok();
+            return StatusCode(201,"Préstamo creado correctamente");
         }
         catch (InfraestructuraExcepcion ex)
         {

@@ -81,7 +81,7 @@ public class EquipmentController : ControllerBase
         try
         {
             _add.Ejecutar(dto);
-            return Ok();
+            return StatusCode(201, "Equipo creado correctamente");
         }
         catch (InfraestructuraExcepcion ex)
         {
