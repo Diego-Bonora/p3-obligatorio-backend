@@ -30,6 +30,8 @@ builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
 builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
 builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
 builder.Services.AddScoped<ICUAdd<AddLoanDto>, AddLoan>();
+builder.Services.AddScoped<ICUGetAll<ListLoanDto>, GetAllLoans>();
+builder.Services.AddScoped<ICUUpdate<int>, ReturnLoan>();
 
 builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
 builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
