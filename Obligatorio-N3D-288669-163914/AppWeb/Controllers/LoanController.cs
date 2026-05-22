@@ -14,17 +14,23 @@ public class LoanController : Controller
     private readonly ICUGetAll<ListEquipmentDto> _getAllEquipment;
     private readonly ICUGetAll<ListMemberDto> _getAllMembers;
     private readonly ICUGetById<EditEquipmentDto> _getEquipmentById;
+    private readonly ICUGetAll<ListLoanDto> _getAllLoans;
+    private readonly ICUUpdate<int> _returnLoan;
 
     public LoanController(
         ICUAdd<AddLoanDto> addLoan,
         ICUGetAll<ListEquipmentDto> getAllEquipment,
         ICUGetAll<ListMemberDto> getAllMembers,
-        ICUGetById<EditEquipmentDto> getEquipmentById)
+        ICUGetById<EditEquipmentDto> getEquipmentById,
+        ICUGetAll<ListLoanDto> getAllLoans,
+        ICUUpdate<int> returnLoan)
     {
         _addLoan = addLoan;
         _getAllEquipment = getAllEquipment;
         _getAllMembers = getAllMembers;
         _getEquipmentById = getEquipmentById;
+        _getAllLoans = getAllLoans;
+        _returnLoan = returnLoan;
     }
 
     [Loged]
@@ -69,6 +75,46 @@ public class LoanController : Controller
         if (equipment == null)
             return Json(new { available = false });
         return Json(new { available = equipment.Stock > 0 });
+    }
+
+    [Loged]
+    [Coordinator]
+    public IActionResult Return(int? memberId)
+    {
+        ViewBag.Members = _getAllMembers.Ejecutar().ToList();
+        ViewBag.SelectedMemberId = memberId;
+
+        if (memberId.HasValue)
+        {
+            var activeLoans = _getAllLoans.Ejecutar()
+                .Where(l => l.MemberId == memberId.Value && l.Status == "OnLoan")
+                .ToList();
+            return View(activeLoans);
+        }
+
+        return View(Enumerable.Empty<ListLoanDto>());
+    }
+
+    [HttpPost]
+    [Loged]
+    [Coordinator]
+    public IActionResult ConfirmReturn(int id, int memberId)
+    {
+        try
+        {
+            _returnLoan.Ejecutar(id);
+            return RedirectToAction("Return", new { memberId });
+        }
+        catch (Exception ex)
+        {
+            ViewBag.Error = ex.Message;
+            ViewBag.Members = _getAllMembers.Ejecutar().ToList();
+            ViewBag.SelectedMemberId = memberId;
+            var activeLoans = _getAllLoans.Ejecutar()
+                .Where(l => l.MemberId == memberId && l.Status == "OnLoan")
+                .ToList();
+            return View("Return", activeLoans);
+        }
     }
 
     private void CargarViewBags()
