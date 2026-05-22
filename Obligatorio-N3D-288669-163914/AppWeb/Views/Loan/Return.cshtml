@@ -1,0 +1,81 @@
+@model IEnumerable<LogicaAplicacion.Dtos.Loan.ListLoanDto>
+
+@{
+    ViewData["Title"] = "Devolución de préstamo";
+}
+
+<h1>Devolución de préstamo</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="get" asp-action="Return" class="row g-3 mb-4">
+    <div class="col-auto">
+        <label class="col-form-label fw-semibold">Socio:</label>
+    </div>
+    <div class="col-auto">
+        <select name="memberId" class="form-select" onchange="this.form.submit()">
+            <option value="">-- Seleccione un socio --</option>
+            @foreach (var member in (List<LogicaAplicacion.Dtos.User.ListMemberDto>)ViewBag.Members)
+            {
+                if (ViewBag.SelectedMemberId != null && (int)ViewBag.SelectedMemberId == member.Id)
+                {
+                    <option value="@member.Id" selected>@member.Name @member.LastName</option>
+                }
+                else
+                {
+                    <option value="@member.Id">@member.Name @member.LastName</option>
+                }
+            }
+        </select>
+    </div>
+</form>
+
+@if (ViewBag.SelectedMemberId != null)
+{
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Telescopio</th>
+                    <th>Montura</th>
+                    <th>Cámara</th>
+                    <th>Ocular</th>
+                    <th>Fecha inicio</th>
+                    <th>Fecha fin</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var loan in Model)
+                {
+                    <tr>
+                        <td>@loan.Id</td>
+                        <td>@loan.TelescopeName</td>
+                        <td>@loan.MountName</td>
+                        <td>@(loan.CameraName ?? "-")</td>
+                        <td>@(loan.EyepieceName ?? "-")</td>
+                        <td>@loan.StartDate.ToString("dd/MM/yyyy")</td>
+                        <td>@loan.EndDate.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <form asp-action="ConfirmReturn" method="post" style="display:inline"
+                                  onsubmit="return confirm('¿Confirmar devolución del préstamo #@loan.Id?')">
+                                <input type="hidden" name="id" value="@loan.Id"/>
+                                <input type="hidden" name="memberId" value="@loan.MemberId"/>
+                                <button type="submit" class="btn btn-sm btn-primary">Devolver</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">El socio no tiene préstamos activos.</div>
+    }
+}
