@@ -11,10 +11,29 @@ namespace WebApi.Controllers;
 public class UsersController : ControllerBase
 {
     private readonly ICUAdd<AddUserDto> _add;
+    private readonly ICUGetAll<ListMemberDto> _getAllMembers;
 
-    public UsersController(ICUAdd<AddUserDto> add)
+    public UsersController(ICUAdd<AddUserDto> add, ICUGetAll<ListMemberDto> getAllMembers)
     {
         _add = add;
+        _getAllMembers = getAllMembers;
+    }
+
+    [HttpGet("members")]
+    public IActionResult GetAllMembers()
+    {
+        try
+        {
+            return Ok(_getAllMembers.Ejecutar());
+        }
+        catch (InfraestructuraExcepcion ex)
+        {
+            return StatusCode(ex.StatusCode(), ex.Error());
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, new Error(500, "Error interno del servidor"));
+        }
     }
 
     [HttpPost]

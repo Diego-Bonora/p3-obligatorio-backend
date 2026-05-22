@@ -28,6 +28,7 @@ builder.Services.AddScoped<IRepositorioLoan, RepositorioLoan>();
 //Inyeccion a los Casos de uso
 builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
 builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
+builder.Services.AddScoped<ICUGetAll<ListMemberDto>, GetAllMembers>();
 builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
 builder.Services.AddScoped<ICUAdd<AddLoanDto>, AddLoan>();
 builder.Services.AddScoped<ICUGetAll<ListLoanDto>, GetAllLoans>();
