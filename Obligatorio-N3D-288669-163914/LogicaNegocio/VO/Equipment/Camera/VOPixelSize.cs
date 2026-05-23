@@ -2,19 +2,16 @@ namespace LogicaNegocio.Excepciones;
 
 public record VOPixelSize
 {
-    public double Value { get; private set; }
-
     public VOPixelSize(double value)
     {
         Value = value;
         Validate();
     }
 
+    public double Value { get; }
+
     private void Validate()
     {
-        if (Value < 0)
-        {
-            throw new PixelSizeInvalidException();
-        }
+        if (Value < 0) throw new PixelSizeInvalidException();
     }
 }

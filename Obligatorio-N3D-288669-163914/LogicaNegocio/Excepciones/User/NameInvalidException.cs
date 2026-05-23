@@ -4,5 +4,5 @@ public class NameInvalidException : LogicaNegocioException
 {
     public NameInvalidException() { }
     
-    public NameInvalidException(string? message) { }
+    public NameInvalidException(string? message) : base(message) { }
 }

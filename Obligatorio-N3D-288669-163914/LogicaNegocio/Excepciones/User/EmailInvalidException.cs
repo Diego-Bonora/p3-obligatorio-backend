@@ -4,5 +4,5 @@ public class EmailInvalidException : LogicaNegocioException
 {
     public EmailInvalidException() { }
     
-    public EmailInvalidException(string? message) { }
+    public EmailInvalidException(string? message) : base(message) { }
 }

@@ -5,6 +5,6 @@ namespace LogicaNegocio.Excepciones
     {
         public BrandInvalidException() { }
 
-        public BrandInvalidException(string? message) { }
+        public BrandInvalidException(string? message) : base(message) { }
     }
 }

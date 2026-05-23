@@ -4,5 +4,5 @@ public class ViewingAngleInvalidException : LogicaNegocioException
 {
     public ViewingAngleInvalidException() {}
     
-    public ViewingAngleInvalidException(string? message) { }
+    public ViewingAngleInvalidException(string? message) : base(message) { }
 }

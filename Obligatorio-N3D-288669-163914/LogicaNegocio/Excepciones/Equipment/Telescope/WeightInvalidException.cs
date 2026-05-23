@@ -4,5 +4,5 @@ public class WeightInvalidException : LogicaNegocioException
 {
     public WeightInvalidException() { }
     
-    public WeightInvalidException(string? message) { }
+    public WeightInvalidException(string? message) : base(message) { }
 }

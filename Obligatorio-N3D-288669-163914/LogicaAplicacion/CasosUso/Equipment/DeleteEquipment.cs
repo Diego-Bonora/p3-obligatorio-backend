@@ -1,4 +1,3 @@
-using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
 
@@ -15,9 +14,7 @@ public class DeleteEquipment : ICUDelete
 
     public void Ejecutar(int id)
     {
-        var existente = _repo.GetById(id);
-        if (existente == null)
-            throw new EquipmentNotFoundException("No se encontró el equipo a eliminar");
+        //var existente = _repo.GetById(id);
         _repo.Delete(id);
     }
 }

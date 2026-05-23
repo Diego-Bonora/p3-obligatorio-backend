@@ -18,8 +18,8 @@ public class Camera : Equipment
     }
 
     public SensorType SensorType { get; private set; }
-    public VOResolution Resolution { get; private set; }
-    public VOPixelSize PixelSize { get; private set; }
+    public VOResolution Resolution { get; }
+    public VOPixelSize PixelSize { get; }
 
     public void Validate()
     {
