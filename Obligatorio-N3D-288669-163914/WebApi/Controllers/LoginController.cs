@@ -23,7 +23,8 @@ public class LoginController : ControllerBase
         try
         {
             var user = _login.Ejecutar(dto);
-            return Ok(user);
+            var response = new LoginResponseDto(user.Id, user.Username.Value, user.GetType().Name);
+            return Ok(response);
         }
         catch (InfraestructuraExcepcion ex)
         {
