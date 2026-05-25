@@ -257,7 +257,7 @@ namespace Infraestructura.Migrations
                 {
                     b.HasBaseType("LogicaNegocio.Entidades.Equipment");
 
-                    b.Property<bool>("Computerized")
+                    b.Property<bool?>("Computerized")
                         .HasColumnType("bit")
                         .HasColumnName("Computerized");
 
@@ -906,6 +906,7 @@ namespace Infraestructura.Migrations
                                 .HasColumnType("int");
 
                             b1.Property<string>("Value")
+                                .IsRequired()
                                 .HasColumnType("nvarchar(max)")
                                 .HasColumnName("FocalRatio");
 

@@ -11,16 +11,16 @@ namespace WebApi.Controllers;
 [ApiController]
 public class LoanController : ControllerBase
 {
-    private readonly ICUAdd<AddLoanDto> _addLoan;
-    private readonly ICUGetById<EditEquipmentDto> _getEquipmentById;
+    private readonly ICUWithLog<AddLoanDto> _addLoan;
     private readonly ICUGetAll<ListLoanDto> _getAllLoans;
-    private readonly ICUUpdate<int> _returnLoan;
+    private readonly ICUGetById<EditEquipmentDto> _getEquipmentById;
+    private readonly ICUWithLog<int> _returnLoan;
 
     public LoanController(
-        ICUAdd<AddLoanDto> addLoan,
+        ICUWithLog<AddLoanDto> addLoan,
         ICUGetById<EditEquipmentDto> getEquipmentById,
         ICUGetAll<ListLoanDto> getAllLoans,
-        ICUUpdate<int> returnLoan)
+        ICUWithLog<int> returnLoan)
     {
         _addLoan = addLoan;
         _getEquipmentById = getEquipmentById;
@@ -33,12 +33,17 @@ public class LoanController : ControllerBase
     {
         try
         {
-            _addLoan.Ejecutar(dto);
-            return StatusCode(201,"Préstamo creado correctamente");
+            var coordinator = Request.Headers["X-Username"].ToString();
+            _addLoan.Ejecutar(dto, coordinator);
+            return StatusCode(201, "Préstamo creado correctamente");
         }
         catch (InfraestructuraExcepcion ex)
         {
             return StatusCode(ex.StatusCode(), ex.Error());
+        }
+        catch (UnauthorizedException ex)
+        {
+            return StatusCode(403, ex.Message);
         }
         catch (LogicaNegocioException ex)
         {
@@ -72,12 +77,17 @@ public class LoanController : ControllerBase
     {
         try
         {
-            _returnLoan.Ejecutar(id);
+            var coordinator = Request.Headers["X-Username"].ToString();
+            _returnLoan.Ejecutar(id, coordinator);
             return Ok("Préstamo devuelto correctamente");
         }
         catch (InfraestructuraExcepcion ex)
         {
             return StatusCode(ex.StatusCode(), ex.Error());
+        }
+        catch (UnauthorizedException ex)
+        {
+            return StatusCode(403, ex.Message);
         }
         catch (LogicaNegocioException ex)
         {
