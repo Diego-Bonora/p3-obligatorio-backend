@@ -1,8 +1,11 @@
+using Infraestructura.Acceso_a_Datos;
 using Infraestructura.Acceso_a_Datos.EF;
 using Libreria.Infraestuctura.AccesoDatos.EF;
+using LogicaAplicacion.CasosUso.Audits;
 using LogicaAplicacion.CasosUso.Equipment;
 using LogicaAplicacion.CasosUso.Loan;
 using LogicaAplicacion.CasosUso.User;
+using LogicaAplicacion.Dtos.Audits;
 using LogicaAplicacion.Dtos.Equipment;
 using LogicaAplicacion.Dtos.Loan;
 using LogicaAplicacion.Dtos.User;
@@ -25,14 +28,16 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
 builder.Services.AddScoped<IRepositorioEquipment, RepositorioEquipment>();
 builder.Services.AddScoped<IRepositorioLoan, RepositorioLoan>();
+builder.Services.AddScoped<IRepositorioAudit, RepositorioAudit>();
 //Inyeccion a los Casos de uso
 builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
 builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
 builder.Services.AddScoped<ICUGetAll<ListMemberDto>, GetAllMembers>();
 builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
-builder.Services.AddScoped<ICUAdd<AddLoanDto>, AddLoan>();
+builder.Services.AddScoped<ICUWithLog<AddLoanDto>, AddLoan>();
 builder.Services.AddScoped<ICUGetAll<ListLoanDto>, GetAllLoans>();
-builder.Services.AddScoped<ICUUpdate<int>, ReturnLoan>();
+builder.Services.AddScoped<ICUGetAll<ListAuditDto>, GetAllAudits>();
+builder.Services.AddScoped<ICUWithLog<int>, ReturnLoan>();
 
 builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
 builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
