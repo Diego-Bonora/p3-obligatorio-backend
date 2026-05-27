@@ -26,6 +26,7 @@ public class RepositorioAudit : IRepositorioAudit
 
     public IEnumerable<Audit> GetByLoanId(int loanId)
     {
-        return _context.Audits.Where(a => a.LoanId == loanId).ToList();
+        return _context.Audits.Where(a => a.EntityId == loanId && a.EntityType == "Loan").ToList();
+
     }
 }
