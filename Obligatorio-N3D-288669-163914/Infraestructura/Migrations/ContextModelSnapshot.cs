@@ -35,6 +35,15 @@ namespace Infraestructura.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Action");
 
+                    b.Property<int>("EntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("EntityId");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("EntityType");
+
                     b.Property<string>("User")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
