@@ -59,7 +59,10 @@ public class ReturnLoan : ICUWithLog<int>
         _repoAudit.Add(new Audit(
             new VODate(DateTime.Now),
             "Devolución de préstamo",
-            coordinatorUsername
+            coordinatorUsername,
+            id,                                 
+            "Loan"
+
         ));
     }
 }

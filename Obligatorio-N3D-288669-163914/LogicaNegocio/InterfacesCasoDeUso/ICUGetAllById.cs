@@ -1,6 +1,6 @@
 namespace LogicaNegocio.InterfacesCasoDeUso;
 
-public class ICUGetAllById
+public interface ICUGetAllById<T>
 {
-    
+    IEnumerable<T> Ejecutar(int id);
 }

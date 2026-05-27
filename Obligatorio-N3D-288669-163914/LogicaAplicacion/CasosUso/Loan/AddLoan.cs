@@ -90,7 +90,9 @@ public class AddLoan : ICUWithLog<AddLoanDto>
         _repoAudit.Add(new Audit(
             new VODate(DateTime.Now),
             "Alta de préstamo",
-            coordinatorUsername
+            coordinatorUsername,
+            loan.Id,                                                                                                                                                                                                                     
+            "Loan" 
         ));
     }
 }
