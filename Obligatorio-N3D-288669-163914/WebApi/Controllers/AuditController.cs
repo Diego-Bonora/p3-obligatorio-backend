@@ -3,6 +3,7 @@ using LogicaAplicacion.Dtos.Audits;
 using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
+using WebApi.Filters;
 
 namespace WebApi.Controllers;
 
@@ -20,6 +21,7 @@ public class AuditController : ControllerBase
     }
 
     [HttpGet]
+    [Loged][Admin]
     public IActionResult GetAll()
     {
         try
@@ -37,6 +39,7 @@ public class AuditController : ControllerBase
     }
 
     [HttpGet("{loanId}/loan")]
+    [Loged][Admin]
     public IActionResult GetByLoan(int loanId)
     {
         try

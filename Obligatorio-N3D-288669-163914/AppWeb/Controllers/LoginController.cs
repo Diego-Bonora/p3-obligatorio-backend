@@ -1,20 +1,18 @@
 using AppWeb.Models.User;
-using LogicaAplicacion.Dtos.User;
-using LogicaNegocio.Excepciones;
-using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
+using System.Text;
+using System.Text.Json;
 
 namespace AppWeb.Controllers.Login;
 
 public class LoginController : Controller
 {
-    private readonly ICULogin<LoginDto> _login;
+    private readonly HttpClient _httpClient;
 
-    public LoginController(ICULogin<LoginDto> login)
+    public LoginController(IHttpClientFactory httpClientFactory)
     {
-        _login = login;
+        _httpClient = httpClientFactory.CreateClient("WebApi");
     }
-
 
     public IActionResult Index()
     {
@@ -27,25 +25,39 @@ public class LoginController : Controller
     }
 
     [HttpPost]
-    public IActionResult Login(VMLogin user)
+    public async Task<IActionResult> Login(VMLogin user)
     {
         try
         {
-            var dto = new LoginDto(user.Username, user.Password);
-            var loggedUser = _login.Ejecutar(dto);
-            HttpContext.Session.SetString("User", user.Username);
-            HttpContext.Session.SetString("Role", loggedUser.GetType().Name);
+            var body = new StringContent(
+                JsonSerializer.Serialize(new { username = user.Username, password = user.Password }),
+                Encoding.UTF8,
+                "application/json");
+
+            var response = await _httpClient.PostAsync("api/v1/Login", body);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                ViewBag.Error = "Usuario o contraseña incorrectos";
+                return View(user);
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+            var token = JsonDocument.Parse(json).RootElement.GetProperty("token").GetString()!;
+
+            // Decodificar payload del JWT (sin validar firma, solo para leer claims)
+            var payloadBase64 = token.Split('.')[1];
+            payloadBase64 = payloadBase64.PadRight(payloadBase64.Length + (4 - payloadBase64.Length % 4) % 4, '=')
+                                         .Replace('-', '+').Replace('_', '/');
+            var payloadJson = Encoding.UTF8.GetString(Convert.FromBase64String(payloadBase64));
+            var payload = JsonDocument.Parse(payloadJson).RootElement;
+
+            HttpContext.Session.SetString("Token", token);
+            HttpContext.Session.SetString("User", payload.GetProperty("unique_name").GetString()!);
+            HttpContext.Session.SetString("Role", payload.GetProperty("role").GetString()!);
+
             return RedirectToAction("Index", "Home");
-        }
-        catch (UserNotFoundException ex)
-        {
-            ViewBag.Error = ex.Message;
-            return View(user);
-        }
-        catch (PasswordIncorrectException ex)
-        {
-            ViewBag.Error = ex.Message;
-            return View(user);
         }
         catch (Exception ex)
         {
