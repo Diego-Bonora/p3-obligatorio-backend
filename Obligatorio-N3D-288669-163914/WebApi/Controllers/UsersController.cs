@@ -3,6 +3,7 @@ using LogicaAplicacion.Dtos.User;
 using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
+using WebApi.Filters;
 
 namespace WebApi.Controllers;
 
@@ -23,6 +24,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet("members")]
+    [Loged]
     public IActionResult GetAllMembers()
     {
         try
@@ -40,6 +42,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpPost]
+    [Loged][Admin]
     public IActionResult Add([FromBody] AddUserDto dto)
     {
         try

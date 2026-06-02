@@ -11,10 +11,12 @@ namespace WebApi.Controllers;
 public class LoginController : ControllerBase
 {
     private readonly ICULogin<LoginDto> _login;
+    private readonly IJwtGenerator<LoginResponseDto> _jwtGenerator;
 
-    public LoginController(ICULogin<LoginDto> login)
+    public LoginController(ICULogin<LoginDto> login, IJwtGenerator<LoginResponseDto> jwtGenerator)
     {
         _login = login;
+        _jwtGenerator = jwtGenerator;
     }
 
     [HttpPost]
@@ -24,7 +26,8 @@ public class LoginController : ControllerBase
         {
             var user = _login.Ejecutar(dto);
             var response = new LoginResponseDto(user.Id, user.Username.Value, user.GetType().Name);
-            return Ok(response);
+            var token = _jwtGenerator.Ejecutar(response);
+            return Ok(new { token });
         }
         catch (InfraestructuraExcepcion ex)
         {

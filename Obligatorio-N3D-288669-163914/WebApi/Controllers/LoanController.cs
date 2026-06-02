@@ -4,6 +4,7 @@ using LogicaAplicacion.Dtos.Loan;
 using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
+using WebApi.Filters;
 
 namespace WebApi.Controllers;
 
@@ -35,6 +36,7 @@ public class LoanController : ControllerBase
     }
 
     [HttpPost]
+    [Loged][Coordinator]
     public IActionResult Add([FromBody] AddLoanDto dto)
     {
         try
@@ -62,6 +64,7 @@ public class LoanController : ControllerBase
     }
 
     [HttpGet]
+    [Loged][Admin]
     public IActionResult GetAll()
     {
         try
@@ -79,6 +82,7 @@ public class LoanController : ControllerBase
     }
 
     [HttpPut("{id}/return")]
+    [Loged][Coordinator]
     public IActionResult Return(int id)
     {
         try

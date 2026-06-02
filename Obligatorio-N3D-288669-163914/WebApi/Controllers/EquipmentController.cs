@@ -3,6 +3,7 @@ using LogicaAplicacion.Dtos.Equipment;
 using LogicaNegocio.Excepciones;
 using LogicaNegocio.InterfacesCasoDeUso;
 using Microsoft.AspNetCore.Mvc;
+using WebApi.Filters;
 
 namespace WebApi.Controllers;
 
@@ -31,6 +32,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpGet]
+    [Loged][Admin]
     public IActionResult GetAll()
     {
         try
@@ -54,6 +56,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [Loged][Admin]
     public IActionResult GetById(int id)
     {
         try
@@ -76,6 +79,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpPost]
+    [Loged][Admin]
     public IActionResult Add([FromBody] AddEquipmentDto dto)
     {
         try
@@ -98,6 +102,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Loged][Admin]
     public IActionResult Update(int id, [FromBody] EditEquipmentDto dto)
     {
         try
@@ -120,6 +125,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Loged][Admin]
     public IActionResult Delete(int id)
     {
         try

@@ -36,7 +36,7 @@ public class AuditController : ControllerBase
         }
     }
 
-    [HttpGet("{loanId}")]
+    [HttpGet("{loanId}/loan")]
     public IActionResult GetByLoan(int loanId)
     {
         try

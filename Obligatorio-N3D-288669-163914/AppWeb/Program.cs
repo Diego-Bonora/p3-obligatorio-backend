@@ -21,13 +21,16 @@ public class Program
 // Add services to the container.
         builder.Services.AddControllersWithViews();
         builder.Services.AddSession();
+        builder.Services.AddHttpClient("WebApi", client =>
+        {
+            client.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"]!);
+        });
 // Contenedor de inyeccion de dependencias
 //Inyeccion a los repositorios
         builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
         builder.Services.AddScoped<IRepositorioEquipment, RepositorioEquipment>();
         builder.Services.AddScoped<IRepositorioLoan, RepositorioLoan>();
 //Inyeccion a los Casos de uso
-        builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
         builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
         builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
         builder.Services.AddScoped<ICUAdd<AddLoanDto>, AddLoan>();
@@ -63,9 +66,8 @@ public class Program
 
         app.UseHttpsRedirection();
         app.UseRouting();
-
-        app.UseAuthorization();
         app.UseSession();
+        app.UseAuthorization();
         app.MapStaticAssets();
 
         app.MapControllerRoute(
