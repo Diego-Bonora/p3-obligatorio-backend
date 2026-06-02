@@ -15,17 +15,23 @@ public class LoanController : ControllerBase
     private readonly ICUGetAll<ListLoanDto> _getAllLoans;
     private readonly ICUGetById<EditEquipmentDto> _getEquipmentById;
     private readonly ICUWithLog<int> _returnLoan;
+    private readonly ICUGetAllById<ListLoanDto> _getLoansByCoordinator;  
+    private readonly ICUGetById<ListLoanDto> _getLoanById;  
 
     public LoanController(
         ICUWithLog<AddLoanDto> addLoan,
         ICUGetById<EditEquipmentDto> getEquipmentById,
         ICUGetAll<ListLoanDto> getAllLoans,
-        ICUWithLog<int> returnLoan)
+        ICUGetAllById<ListLoanDto> getLoansByCoordinator,
+        ICUWithLog<int> returnLoan,
+        ICUGetById<ListLoanDto> getLoanById )
     {
         _addLoan = addLoan;
         _getEquipmentById = getEquipmentById;
         _getAllLoans = getAllLoans;
+        _getLoansByCoordinator = getLoansByCoordinator; 
         _returnLoan = returnLoan;
+        _getLoanById = getLoanById; 
     }
 
     [HttpPost]
@@ -122,4 +128,37 @@ public class LoanController : ControllerBase
             return StatusCode(500, new Error(500, "Error interno del servidor"));
         }
     }
+    [HttpGet("coordinator/{coordinatorId}")]
+  public IActionResult GetByCoordinator(int coordinatorId)                                                                                                                                                                         
+  {                                                       
+      try                                                                                                                                                                                                                          
+      {           
+          return Ok(_getLoansByCoordinator.Ejecutar(coordinatorId));                                                                                                                                                               
+      }                                                             
+      catch (InfraestructuraExcepcion ex)                                                                                                                                                                                          
+      {                                                                                                                                                                                                                            
+          return StatusCode(ex.StatusCode(), ex.Error());
+      }                                                                                                                                                                                                                            
+      catch (Exception)
+      {                                                                                                                                                                                                                            
+          return StatusCode(500, new Error(500, "Error interno del servidor"));
+      }  
+  }      
+  
+    [HttpGet("{id}")]   
+    public IActionResult GetById(int id)
+    {                                                                                                                                                                                                                                
+        try                                     
+        {                                                                                                                                                                                                                            
+            return Ok(_getLoanById.Ejecutar(id));
+        }                                                                                                                                                                                                                            
+        catch (InfraestructuraExcepcion ex)
+        {                                                                                                                                                                                                                            
+            return StatusCode(ex.StatusCode(), ex.Error());
+        }                                                  
+        catch (Exception)                       
+        {                                                                                                                                                                                                                            
+            return StatusCode(500, new Error(500, "Error interno del servidor"));
+        }                                                                                                                                                                                                                            
+    }    
 }

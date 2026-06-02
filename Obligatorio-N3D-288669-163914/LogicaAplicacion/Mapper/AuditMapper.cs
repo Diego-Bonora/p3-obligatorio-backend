@@ -8,12 +8,13 @@ public static class AuditMapper
     public static IEnumerable<ListAuditDto> ToListDto(IEnumerable<Audit> audits)
     {
         return audits.Select(a => new ListAuditDto(
-            a.Id,                                   
-            a.Date.Value,                       
-            a.Action,    
-            a.User,                                                                                                                                                                                                                      
+            a.Id,
+            a.Date.Value,
+            a.Action,
+            a.UserId,
+            a.User.Username.Value,
             a.EntityId,
-            a.EntityType 
+            a.EntityType
         ));
     }
 }

@@ -1,6 +1,5 @@
 namespace LogicaAplicacion.Dtos.User;
 
-public class ListCoordinatorDto
+public record ListCoordinatorDto(int Id, string Name, string LastName)
 {
-    
 }
