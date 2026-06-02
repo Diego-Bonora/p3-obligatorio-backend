@@ -44,12 +44,13 @@ namespace Infraestructura.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("EntityType");
 
-                    b.Property<string>("User")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("User");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int")
+                        .HasColumnName("UserId");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Audits", (string)null);
                 });
@@ -357,6 +358,12 @@ namespace Infraestructura.Migrations
 
             modelBuilder.Entity("LogicaNegocio.Entidades.Audit", b =>
                 {
+                    b.HasOne("LogicaNegocio.Entidades.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.OwnsOne("LogicaNegocio.Entidades.VODate", "Date", b1 =>
                         {
                             b1.Property<int>("AuditId")

@@ -8,4 +8,6 @@ public interface IRepositorioLoan :
     IRepositorioGetById<Loan>,
     IRepositorioUpdate<Loan>
 {
+    IEnumerable<Loan> GetByCoordinatorId(int coordinatorId);
+
 }

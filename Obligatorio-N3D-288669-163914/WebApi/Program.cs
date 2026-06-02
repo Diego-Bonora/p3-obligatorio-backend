@@ -51,6 +51,8 @@ builder.Services.AddScoped<IRepositorioAudit, RepositorioAudit>();
 builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
 builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
 builder.Services.AddScoped<ICUGetAll<ListMemberDto>, GetAllMembers>();
+builder.Services.AddScoped<ICUGetAll<ListCoordinatorDto>, GetAllCoordinators>();
+builder.Services.AddScoped<ICUGetAllById<ListLoanDto>, GetLoansByCoordinator>(); 
 builder.Services.AddScoped<ICUAdd<AddEquipmentDto>, AddEquipment>();
 builder.Services.AddScoped<ICUWithLog<AddLoanDto>, AddLoan>();
 builder.Services.AddScoped<ICUGetAll<ListLoanDto>, GetAllLoans>();
@@ -59,6 +61,7 @@ builder.Services.AddScoped<ICUWithLog<int>, ReturnLoan>();
 builder.Services.AddScoped<ICUGetAllById<ListAuditDto>, GetAuditsByLoan>();
 builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
 builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
+builder.Services.AddScoped<ICUGetById<ListLoanDto>, GetLoanById>(); 
 builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
 builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
 

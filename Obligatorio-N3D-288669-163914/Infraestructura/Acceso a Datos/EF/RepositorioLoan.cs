@@ -48,4 +48,22 @@ public class RepositorioLoan : IRepositorioLoan
         _context.Loans.Update(obj);
         _context.SaveChanges();
     }
+     public IEnumerable<Loan> GetByCoordinatorId(int coordinatorId)                                                                                                                                                                   
+  {                                                                                                                                                                                                                                
+      var loanIds = _context.Audits                                                                                                                                                                                                
+          .Where(a => a.UserId == coordinatorId && a.Action == "Alta de préstamo")                                                                                                                                                 
+          .Select(a => a.EntityId)                                                                                                                                                                                                 
+          .Distinct()                                                                                                                                                                                                              
+          .ToList();                                                                                                                                                                                                               
+                                                                                                                                                                                                                                   
+      return _context.Loans
+          .Include(l => l.Member)                                                                                                                                                                                                  
+          .Include(l => l.Telescope)
+          .Include(l => l.Mount).ThenInclude(m => m.FrameType)                                                                                                                                                                     
+          .Include(l => l.Camera)             
+          .Include(l => l.Eyepiece)           
+          .Include(l => l.Status)         
+          .Where(l => loanIds.Contains(l.Id))                                                                                                                                                                                      
+          .ToList();                                                                                                                                                                                                               
+  }  
 }
