@@ -11,10 +11,11 @@ public class AuditConfiguration : IEntityTypeConfiguration<Audit>
         builder.ToTable("Audits");
         builder.HasKey(a => a.Id);
         builder.Property(a => a.Id).ValueGeneratedOnAdd();
-        builder.Property(a => a.EntityId).HasColumnName("EntityId");                                                                                                                                                                     
-        builder.Property(a => a.EntityType).HasColumnName("EntityType");  
+        builder.Property(a => a.EntityId).HasColumnName("EntityId");
+        builder.Property(a => a.EntityType).HasColumnName("EntityType");
         builder.OwnsOne(a => a.Date, VODate => VODate.Property(x => x.Value).HasColumnName("Date"));
         builder.Property(a => a.Action).HasColumnName("Action");
-        builder.Property(a => a.User).HasColumnName("User");
+        builder.Property(a => a.UserId).HasColumnName("UserId");
+        builder.HasOne(a => a.User).WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.NoAction);
     }
 }

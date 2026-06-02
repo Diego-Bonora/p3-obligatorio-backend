@@ -1,6 +1,7 @@
 using Infraestructura.Acceso_a_Datos.EF;
 using LogicaNegocio.Entidades;
 using LogicaNegocio.InterfacesRepositorio;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infraestructura.Acceso_a_Datos;
 
@@ -21,12 +22,16 @@ public class RepositorioAudit : IRepositorioAudit
 
     public IEnumerable<Audit> GetAll()
     {
-        return _context.Audits.ToList();
+        return _context.Audits.Include(a => a.User).ToList();
     }
 
     public IEnumerable<Audit> GetByLoanId(int loanId)
     {
-        return _context.Audits.Where(a => a.EntityId == loanId && a.EntityType == "Loan").ToList();
-
+        return _context.Audits
+            .Include(a => a.User)
+            .Where(a => a.EntityId == loanId && a.EntityType == "Loan")
+            .ToList();
     }
+                                                                                                                                                                                                                                 
+
 }
