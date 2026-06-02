@@ -12,6 +12,12 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
         builder.HasKey(b => b.Id);
         builder.Property(b => b.Id).ValueGeneratedOnAdd();
 
-        builder.OwnsOne(b => b.ObservationDate, VODate => VODate.Property(x => x.Value).HasColumnName("ObservationDate"));
+        builder.OwnsOne(b => b.ObservationDate, v => v.Property(x => x.Value).HasColumnName("ObservationDate"));
+
+        builder.Property(b => b.AIIndicator).HasMaxLength(50).IsRequired();
+        builder.Property(b => b.AIDetail).HasMaxLength(300).IsRequired();
+
+        builder.HasOne(b => b.Loan).WithMany().OnDelete(DeleteBehavior.NoAction);
+        builder.HasOne(b => b.CelestialObject).WithMany().OnDelete(DeleteBehavior.NoAction);
     }
 }

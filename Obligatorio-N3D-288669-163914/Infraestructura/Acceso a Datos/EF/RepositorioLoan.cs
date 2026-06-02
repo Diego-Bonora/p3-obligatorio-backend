@@ -25,7 +25,7 @@ public class RepositorioLoan : IRepositorioLoan
             .Include(l => l.Member)
             .Include(l => l.Telescope)
             .Include(l => l.Mount).ThenInclude(m => m.FrameType)
-            .Include(l => l.Camera)
+            .Include(l => l.Camera).ThenInclude(c => c.SensorType)
             .Include(l => l.Eyepiece)
             .Include(l => l.Status)
             .ToList();
@@ -37,7 +37,7 @@ public class RepositorioLoan : IRepositorioLoan
             .Include(l => l.Member)
             .Include(l => l.Telescope)
             .Include(l => l.Mount).ThenInclude(m => m.FrameType)
-            .Include(l => l.Camera)
+            .Include(l => l.Camera).ThenInclude(c => c.SensorType)
             .Include(l => l.Eyepiece)
             .Include(l => l.Status)
             .FirstOrDefault(l => l.Id == id);

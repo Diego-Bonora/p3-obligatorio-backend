@@ -19,6 +19,8 @@ public class SeedData
             CreateUsers();
         if (!_context.Equipments.Any())
             CreateEquipments();
+        if (!_context.CelestialObjects.Any())
+            CreateCelestialObjects();
     }
 
     private void CreateUsers()
@@ -135,6 +137,41 @@ public class SeedData
             monturaEcuatorialAlta, monturaEcuatorialBaja, monturaAltAzimutal, monturaSinStock,
             camaraDisponible, camaraSinStock,
             ocularDisponible, ocularSinStock);
+        _context.SaveChanges();
+    }
+
+    private void CreateCelestialObjects()
+    {
+        // Planetas
+        var jupiter   = new CelestialObject(0, new VOName("Júpiter"),   new VOType("Planeta"),  new VOApparentMagnitude(-2.20));
+        var saturno   = new CelestialObject(0, new VOName("Saturno"),   new VOType("Planeta"),  new VOApparentMagnitude(0.46));
+        var marte     = new CelestialObject(0, new VOName("Marte"),     new VOType("Planeta"),  new VOApparentMagnitude(0.71));
+        var venus     = new CelestialObject(0, new VOName("Venus"),     new VOType("Planeta"),  new VOApparentMagnitude(-3.89));
+        var neptuno   = new CelestialObject(0, new VOName("Neptuno"),   new VOType("Planeta"),  new VOApparentMagnitude(7.67));
+
+        // Galaxias
+        var andromeda = new CelestialObject(0, new VOName("Galaxia de Andrómeda"), new VOType("Galaxia"), new VOApparentMagnitude(3.44));
+        var triangulo = new CelestialObject(0, new VOName("Galaxia del Triángulo"), new VOType("Galaxia"), new VOApparentMagnitude(5.72));
+        var bode      = new CelestialObject(0, new VOName("Galaxia de Bode"),      new VOType("Galaxia"), new VOApparentMagnitude(6.94));
+        var cigarro   = new CelestialObject(0, new VOName("Galaxia del Cigarro"),  new VOType("Galaxia"), new VOApparentMagnitude(8.41));
+
+        // Nebulosas
+        var orion     = new CelestialObject(0, new VOName("Nebulosa de Orión"),  new VOType("Nebulosa"), new VOApparentMagnitude(4.00));
+        var cangrejo  = new CelestialObject(0, new VOName("Nebulosa del Cangrejo"), new VOType("Nebulosa"), new VOApparentMagnitude(8.40));
+        var helix     = new CelestialObject(0, new VOName("Nebulosa Hélice"),    new VOType("Nebulosa"), new VOApparentMagnitude(7.30));
+        var anillo    = new CelestialObject(0, new VOName("Nebulosa del Anillo"), new VOType("Nebulosa"), new VOApparentMagnitude(8.80));
+
+        // Estrellas
+        var sirius    = new CelestialObject(0, new VOName("Sirius"),     new VOType("Estrella"), new VOApparentMagnitude(-1.46));
+        var polaris   = new CelestialObject(0, new VOName("Polaris"),    new VOType("Estrella"), new VOApparentMagnitude(1.98));
+        var vega      = new CelestialObject(0, new VOName("Vega"),       new VOType("Estrella"), new VOApparentMagnitude(0.03));
+        var betelgeuse = new CelestialObject(0, new VOName("Betelgeuse"), new VOType("Estrella"), new VOApparentMagnitude(0.42));
+
+        _context.CelestialObjects.AddRange(
+            jupiter, saturno, marte, venus, neptuno,
+            andromeda, triangulo, bode, cigarro,
+            orion, cangrejo, helix, anillo,
+            sirius, polaris, vega, betelgeuse);
         _context.SaveChanges();
     }
 }
