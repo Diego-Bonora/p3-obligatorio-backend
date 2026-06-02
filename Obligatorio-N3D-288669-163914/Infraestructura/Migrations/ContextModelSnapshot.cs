@@ -63,6 +63,16 @@ namespace Infraestructura.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AIDetail")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("AIIndicator")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<int>("CelestialObjectId")
                         .HasColumnType("int");
 
@@ -390,13 +400,13 @@ namespace Infraestructura.Migrations
                     b.HasOne("LogicaNegocio.Entidades.CelestialObject", "CelestialObject")
                         .WithMany()
                         .HasForeignKey("CelestialObjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("LogicaNegocio.Entidades.Loan", "Loan")
                         .WithMany()
                         .HasForeignKey("LoanId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.OwnsOne("LogicaNegocio.Entidades.VODate", "ObservationDate", b1 =>

@@ -12,9 +12,7 @@ public record VOApparentMagnitude
 
     private void Validate()
     {
-        if (Value < 0)
-        {
-            throw new ApparentMagnitudeInvalidException();
-        }
+        if (Math.Round(Value, 2) != Value)
+            throw new ApparentMagnitudeInvalidException("La magnitud aparente debe tener como máximo 2 decimales.");
     }
 }

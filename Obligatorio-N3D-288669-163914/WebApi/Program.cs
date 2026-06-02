@@ -2,21 +2,25 @@ using Infraestructura.Acceso_a_Datos;
 using Infraestructura.Acceso_a_Datos.EF;
 using Libreria.Infraestuctura.AccesoDatos.EF;
 using LogicaAplicacion.CasosUso.Audits;
+using LogicaAplicacion.CasosUso.Booking;
+using LogicaAplicacion.CasosUso.CelestialObject;
 using LogicaAplicacion.CasosUso.Equipment;
 using LogicaAplicacion.CasosUso.Loan;
 using LogicaAplicacion.CasosUso.User;
 using LogicaAplicacion.Dtos.Audits;
+using LogicaAplicacion.Dtos.Booking;
+using LogicaAplicacion.Dtos.CelestialObject;
 using LogicaAplicacion.Dtos.Equipment;
 using LogicaAplicacion.Dtos.Loan;
 using LogicaAplicacion.Dtos.User;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
+using WebApi.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Text;
-using WebApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,6 +50,8 @@ builder.Services.AddScoped<IRepositorioUser, RepositorioUser>();
 builder.Services.AddScoped<IRepositorioEquipment, RepositorioEquipment>();
 builder.Services.AddScoped<IRepositorioLoan, RepositorioLoan>();
 builder.Services.AddScoped<IRepositorioAudit, RepositorioAudit>();
+builder.Services.AddScoped<IRepositorioCelestialObject, RepositorioCelestialObject>();
+builder.Services.AddScoped<IRepositorioBooking, RepositorioBooking>();
 
 // Casos de uso
 builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
@@ -64,6 +70,13 @@ builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
 builder.Services.AddScoped<ICUGetById<ListLoanDto>, GetLoanById>(); 
 builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
 builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
+
+// RF07 - Booking
+builder.Services.AddScoped<ICUAdd<AddBookingDto>, AddBooking>();
+builder.Services.AddScoped<ICUEvaluate<EvaluateBookingDto, AIEvaluationResultDto>, EvaluateBooking>();
+builder.Services.AddScoped<ICUGetAllById<ListActiveLoanDto>, GetActiveLoansByMember>();
+builder.Services.AddScoped<ICUGetAll<ListCelestialObjectDto>, GetAllCelestialObjects>();
+builder.Services.AddScoped<IEquipmentEvaluationService, GroqEvaluationService>();
 
 builder.Services.AddScoped<SeedData>();
 
