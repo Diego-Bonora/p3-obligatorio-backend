@@ -64,7 +64,7 @@ public class LoanController : ControllerBase
     }
 
     [HttpGet]
-    [Loged][Admin]
+    [Loged][AdminOrCoordinator]
     public IActionResult GetAll()
     {
         try

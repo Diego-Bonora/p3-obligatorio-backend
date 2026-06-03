@@ -32,7 +32,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpGet]
-    [Loged][Admin]
+    [Loged][AdminOrCoordinator]
     public IActionResult GetAll()
     {
         try
@@ -56,7 +56,7 @@ public class EquipmentController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    [Loged][Admin]
+    [Loged][AdminOrCoordinator]
     public IActionResult GetById(int id)
     {
         try

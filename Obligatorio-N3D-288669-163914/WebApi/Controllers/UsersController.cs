@@ -66,6 +66,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet("coordinators")]
+    [Loged][Admin]
     public IActionResult GetAllCoordinators()
     {
         try
