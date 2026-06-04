@@ -28,4 +28,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./publish/
-          server-dir: /
+          server-dir: /www.Obligatorio-N3D-288669-163914.somee.com/
