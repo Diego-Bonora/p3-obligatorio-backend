@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Infraestructura.Excepciones;
 using LogicaAplicacion.Dtos.Equipment;
 using LogicaAplicacion.Dtos.Loan;
@@ -18,6 +19,7 @@ public class LoanController : ControllerBase
     private readonly ICUWithLog<int> _returnLoan;
     private readonly ICUGetAllById<ListLoanDto> _getLoansByCoordinator;  
     private readonly ICUGetById<ListLoanDto> _getLoanById;  
+    private readonly ICUGetAllByFilter<LoanByDateFilterDto, ListLoanByMemberDto> _getLoansByMemberAndDate; 
 
     public LoanController(
         ICUWithLog<AddLoanDto> addLoan,
@@ -25,7 +27,8 @@ public class LoanController : ControllerBase
         ICUGetAll<ListLoanDto> getAllLoans,
         ICUGetAllById<ListLoanDto> getLoansByCoordinator,
         ICUWithLog<int> returnLoan,
-        ICUGetById<ListLoanDto> getLoanById )
+        ICUGetById<ListLoanDto> getLoanById,
+        ICUGetAllByFilter<LoanByDateFilterDto, ListLoanByMemberDto> getLoansByMemberAndDate )
     {
         _addLoan = addLoan;
         _getEquipmentById = getEquipmentById;
@@ -33,6 +36,8 @@ public class LoanController : ControllerBase
         _getLoansByCoordinator = getLoansByCoordinator; 
         _returnLoan = returnLoan;
         _getLoanById = getLoanById; 
+        _getLoansByMemberAndDate = getLoansByMemberAndDate;
+
     }
 
     [HttpPost]
@@ -164,5 +169,26 @@ public class LoanController : ControllerBase
         {                                                                                                                                                                                                                            
             return StatusCode(500, new Error(500, "Error interno del servidor"));
         }                                                                                                                                                                                                                            
-    }    
+    }   
+    
+    [HttpGet("member")]
+  [Loged][Member]
+  public IActionResult GetByMemberAndDate([FromQuery] int month, [FromQuery] int year)                                                                                                                                             
+  {                                                                                                                                                                                                                                
+      try                                                                                                                                                                                                                          
+      {                                                                                                                                                                                                                            
+          var memberId = int.Parse(User.FindFirst(ClaimTypes.Sid)!.Value);
+          var filter = new LoanByDateFilterDto(memberId, month, year);                                                                                                                                                             
+          return Ok(_getLoansByMemberAndDate.Ejecutar(filter));
+      }                                                                                                                                                                                                                            
+      catch (InfraestructuraExcepcion ex)
+      {                                                                                                                                                                                                                            
+          return StatusCode(ex.StatusCode(), ex.Error());
+      }                                                                                                                                                                                                                            
+      catch (Exception)
+      {                                                                                                                                                                                                                            
+          return StatusCode(500, new Error(500, "Error interno del servidor"));
+      }                                                                                                                                                                                                                            
+  }
+
 }

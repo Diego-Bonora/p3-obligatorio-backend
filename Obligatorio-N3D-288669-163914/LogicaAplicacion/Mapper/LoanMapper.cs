@@ -1,4 +1,5 @@
 using LogicaAplicacion.Dtos.Loan;
+using LogicaNegocio.Entidades;
 using LoanEntity = LogicaNegocio.Entidades.Loan;
 
 namespace LogicaAplicacion.Mappers;
@@ -25,4 +26,26 @@ public static class LoanMapper
     {
         return loans.Select(ToDto);
     }
+    
+     public static ListLoanByMemberDto ToByMemberDto(LoanEntity loan)                                                                                                                                                                 
+  {                                                                                                                                                                                                                                
+      bool atrasado = loan.Status is OnLoan && DateTime.Now > loan.EndDate.Value;
+                                                                                                                                                                                                                                   
+      return new ListLoanByMemberDto(                                                                                                                                                                                              
+          loan.Id,                                                                                                                                                                                                                 
+          $"{loan.Telescope.Brand.Value} {loan.Telescope.Model.Value}",                                                                                                                                                            
+          $"{loan.Mount.Brand.Value} {loan.Mount.Model.Value}",
+          loan.Camera != null ? $"{loan.Camera.Brand.Value} {loan.Camera.Model.Value}" : null,                                                                                                                                     
+          loan.Eyepiece != null ? $"{loan.Eyepiece.Brand.Value} {loan.Eyepiece.Model.Value}" : null,                                                                                                                               
+          loan.StartDate.Value,                                                                                                                                                                                                    
+          loan.EndDate.Value,                                                                                                                                                                                                      
+          loan.Status.GetType().Name,                                                                                                                                                                                              
+          atrasado
+      );                                                                                                                                                                                                                           
+  }               
+
+  public static IEnumerable<ListLoanByMemberDto> ToListByMemberDto(IEnumerable<LoanEntity> loans)                                                                                                                                  
+  {
+      return loans.Select(ToByMemberDto);                                                                                                                                                                                          
+  } 
 }
