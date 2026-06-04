@@ -66,4 +66,20 @@ public class RepositorioLoan : IRepositorioLoan
           .Where(l => loanIds.Contains(l.Id))                                                                                                                                                                                      
           .ToList();                                                                                                                                                                                                               
   }  
+     
+  public IEnumerable<Loan> GetByMemberAndDate(int memberId, int month, int year)                                                                                                                                                   
+  {               
+      return _context.Loans
+          .Include(l => l.Member)
+          .Include(l => l.Telescope)                                                                                                                                                                                               
+          .Include(l => l.Mount).ThenInclude(m => m.FrameType)
+          .Include(l => l.Camera).ThenInclude(c => c.SensorType)                                                                                                                                                                   
+          .Include(l => l.Eyepiece)
+          .Include(l => l.Status)                                                                                                                                                                                                  
+          .Where(l => l.Member.Id == memberId                                                                                                                                                                                      
+                      && l.StartDate.Value.Month == month
+                      && l.StartDate.Value.Year == year)                                                                                                                                                                              
+          .ToList();                                                                                                                                                                                                               
+  }
+
 }

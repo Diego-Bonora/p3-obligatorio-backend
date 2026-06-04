@@ -1,0 +1,282 @@
+{
+  "info": {
+    "name": "Obligatorio-N3D",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:7228", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"1234\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Login", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Obtener miembros",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Users/members", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Users", "members"] }
+          }
+        },
+        {
+          "name": "Obtener coordinadores",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Users/coordinators", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Users", "coordinators"] }
+          }
+        },
+        {
+          "name": "Alta usuario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"name\": \"Juan\",\n  \"lastName\": \"Perez\",\n  \"phone\": \"099123456\",\n  \"email\": \"juan@correo.com\",\n  \"password\": \"1234\",\n  \"username\": \"juanp\",\n  \"role\": \"Member\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Users", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Users"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipment",
+      "item": [
+        {
+          "name": "Obtener todos los equipos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment"] }
+          }
+        },
+        {
+          "name": "Obtener equipo por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment", "1"] }
+          }
+        },
+        {
+          "name": "Alta equipo (Telescopio)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"type\": \"Telescope\",\n  \"brand\": \"Celestron\",\n  \"model\": \"NexStar 8SE\",\n  \"stock\": 2,\n  \"opening\": 203.2,\n  \"focalRatio\": \"f/10\",\n  \"focalDistance\": 2032.0,\n  \"weight\": 12.5,\n  \"sensorType\": null,\n  \"resolution\": null,\n  \"pixelSize\": null,\n  \"frameType\": null,\n  \"payload\": null,\n  \"computerized\": null,\n  \"diameter\": null,\n  \"viewingAngle\": null\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment"] }
+          }
+        },
+        {
+          "name": "Alta equipo (Cámara)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"type\": \"Camera\",\n  \"brand\": \"ZWO\",\n  \"model\": \"ASI294MC Pro\",\n  \"stock\": 1,\n  \"opening\": null,\n  \"focalRatio\": null,\n  \"focalDistance\": null,\n  \"weight\": null,\n  \"sensorType\": \"CMOS\",\n  \"resolution\": 11.7,\n  \"pixelSize\": 4.63,\n  \"frameType\": null,\n  \"payload\": null,\n  \"computerized\": null,\n  \"diameter\": null,\n  \"viewingAngle\": null\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment"] }
+          }
+        },
+        {
+          "name": "Alta equipo (Montura)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"type\": \"Mount\",\n  \"brand\": \"Sky-Watcher\",\n  \"model\": \"HEQ5 Pro\",\n  \"stock\": 3,\n  \"opening\": null,\n  \"focalRatio\": null,\n  \"focalDistance\": null,\n  \"weight\": null,\n  \"sensorType\": null,\n  \"resolution\": null,\n  \"pixelSize\": null,\n  \"frameType\": \"Ecuatorial\",\n  \"payload\": 13.6,\n  \"computerized\": true,\n  \"diameter\": null,\n  \"viewingAngle\": null\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment"] }
+          }
+        },
+        {
+          "name": "Alta equipo (Ocular)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 0,\n  \"type\": \"Eyepiece\",\n  \"brand\": \"Baader\",\n  \"model\": \"Hyperion 8mm\",\n  \"stock\": 5,\n  \"opening\": null,\n  \"focalRatio\": null,\n  \"focalDistance\": null,\n  \"weight\": null,\n  \"sensorType\": null,\n  \"resolution\": null,\n  \"pixelSize\": null,\n  \"frameType\": null,\n  \"payload\": null,\n  \"computerized\": null,\n  \"diameter\": 8.0,\n  \"viewingAngle\": 68.0\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment"] }
+          }
+        },
+        {
+          "name": "Editar equipo",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"type\": \"Telescope\",\n  \"brand\": \"Celestron\",\n  \"model\": \"NexStar 8SE\",\n  \"stock\": 3,\n  \"opening\": 203.2,\n  \"focalRatio\": \"f/10\",\n  \"focalDistance\": 2032.0,\n  \"weight\": 12.5,\n  \"sensorType\": null,\n  \"resolution\": null,\n  \"pixelSize\": null,\n  \"frameType\": null,\n  \"payload\": null,\n  \"computerized\": null,\n  \"diameter\": null,\n  \"viewingAngle\": null\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment", "1"] }
+          }
+        },
+        {
+          "name": "Eliminar equipo",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/v1/Equipment/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Equipment", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loan",
+      "item": [
+        {
+          "name": "Obtener todos los préstamos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Loan", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Loan"] }
+          }
+        },
+        {
+          "name": "Obtener préstamo por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Loan/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Loan", "1"] }
+          }
+        },
+        {
+          "name": "Obtener préstamos por coordinador",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Loan/coordinator/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Loan", "coordinator", "1"] }
+          }
+        },
+        {
+          "name": "Verificar disponibilidad de equipo",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Loan/availability/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Loan", "availability", "1"] }
+          }
+        },
+        {
+          "name": "Alta préstamo",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Username", "value": "coordinador1" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2026-06-02T00:00:00\",\n  \"endDate\": \"2026-06-09T00:00:00\",\n  \"memberId\": 1,\n  \"telescopeId\": 1,\n  \"mountId\": 2,\n  \"cameraId\": null,\n  \"eyepieceId\": null\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Loan", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Loan"] }
+          }
+        },
+        {
+          "name": "Devolver préstamo",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "X-Username", "value": "coordinador1" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/Loan/1/return", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Loan", "1", "return"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "Obtener toda la auditoría",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Audit", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Audit"] }
+          }
+        },
+        {
+          "name": "Obtener auditoría por préstamo",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Audit/1/loan", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Audit", "1", "loan"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "Obtener préstamos activos del miembro",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Booking/loans", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Booking", "loans"] }
+          }
+        },
+        {
+          "name": "Obtener objetos celestes",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/Booking/celestialobjects", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Booking", "celestialobjects"] }
+          }
+        },
+        {
+          "name": "Evaluar observación con IA",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loanId\": 1,\n  \"celestialObjectId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Booking/evaluate", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Booking", "evaluate"] }
+          }
+        },
+        {
+          "name": "Alta observación",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loanId\": 1,\n  \"celestialObjectId\": 1,\n  \"observationDate\": \"2026-06-02T22:00:00\",\n  \"aIIndicator\": \"Buena\",\n  \"aIDetail\": \"Condiciones óptimas para la observación\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/Booking", "host": ["{{baseUrl}}"], "path": ["api", "v1", "Booking"] }
+          }
+        }
+      ]
+    }
+  ]
+}
