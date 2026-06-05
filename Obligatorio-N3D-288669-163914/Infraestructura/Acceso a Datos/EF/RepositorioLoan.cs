@@ -81,5 +81,15 @@ public class RepositorioLoan : IRepositorioLoan
                       && l.StartDate.Value.Year == year)                                                                                                                                                                              
           .ToList();                                                                                                                                                                                                               
   }
-
+  public IEnumerable<Member> GetMembersByTelescope(int telescopeId)                                                                                                    
+  {                                                                                                                                                                    
+      return _context.Loans                                                                                                                                            
+          .Include(l => l.Member)                                                                                                                                      
+          .Include(l => l.Telescope)                                                                                                                                   
+          .Where(l => l.Telescope.Id == telescopeId)                                                                                                                   
+          .Select(l => l.Member)                                                                                                                                       
+          .Distinct()                         
+          .OrderByDescending(m => m.Name.Value)
+          .ToList();
+  } 
 }

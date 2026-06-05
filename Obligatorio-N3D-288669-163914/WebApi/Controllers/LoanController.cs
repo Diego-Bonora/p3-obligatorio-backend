@@ -16,16 +16,19 @@ public class LoanController : ControllerBase
     private readonly ICUWithLog<AddLoanDto> _addLoan;
     private readonly ICUGetAll<ListLoanDto> _getAllLoans;
     private readonly ICUGetById<EditEquipmentDto> _getEquipmentById;
+    private readonly ICUGetAllById<ListMemberByTelescopeDto> _getMembersByTelescope;  
     private readonly ICUWithLog<int> _returnLoan;
     private readonly ICUGetAllById<ListLoanDto> _getLoansByCoordinator;  
     private readonly ICUGetById<ListLoanDto> _getLoanById;  
     private readonly ICUGetAllByFilter<LoanByDateFilterDto, ListLoanByMemberDto> _getLoansByMemberAndDate; 
+    
 
     public LoanController(
         ICUWithLog<AddLoanDto> addLoan,
         ICUGetById<EditEquipmentDto> getEquipmentById,
         ICUGetAll<ListLoanDto> getAllLoans,
         ICUGetAllById<ListLoanDto> getLoansByCoordinator,
+        ICUGetAllById<ListMemberByTelescopeDto> getMembersByTelescope,
         ICUWithLog<int> returnLoan,
         ICUGetById<ListLoanDto> getLoanById,
         ICUGetAllByFilter<LoanByDateFilterDto, ListLoanByMemberDto> getLoansByMemberAndDate )
@@ -37,6 +40,7 @@ public class LoanController : ControllerBase
         _returnLoan = returnLoan;
         _getLoanById = getLoanById; 
         _getLoansByMemberAndDate = getLoansByMemberAndDate;
+        _getMembersByTelescope = getMembersByTelescope;
 
     }
 
@@ -190,5 +194,22 @@ public class LoanController : ControllerBase
           return StatusCode(500, new Error(500, "Error interno del servidor"));
       }                                                                                                                                                                                                                            
   }
+    [HttpGet("telescope/{telescopeId}/members")]                                                                                                                         
+    [Loged][AdminOrCoordinator]                
+    public IActionResult GetMembersByTelescope(int telescopeId)                                                                                                          
+    {                                       
+        try                                                                                                                                                              
+        {                                                                                                                                                                
+            return Ok(_getMembersByTelescope.Ejecutar(telescopeId));                                                                                                     
+        }                                                                                                                                                                
+        catch (InfraestructuraExcepcion ex) 
+        {                                       
+            return StatusCode(ex.StatusCode(), ex.Error());                                                                                                              
+        }                                       
+        catch (Exception)                                                                                                                                                
+        {           
+            return StatusCode(500, new Error(500, "Error interno del servidor"));                                                                                        
+        }                                       
+    }  
 
 }

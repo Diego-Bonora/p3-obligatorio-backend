@@ -48,4 +48,16 @@ public static class LoanMapper
   {
       return loans.Select(ToByMemberDto);                                                                                                                                                                                          
   } 
+  public static ListMemberByTelescopeDto MemberByTelescopeDto(Member member)                                                                                         
+  {                                                                                                                                                                    
+      return new ListMemberByTelescopeDto(                                                                                                                             
+          member.Id,                                                                                                                                                   
+          $"{member.Name.Value} {member.LastName.Value}"                                                                                                               
+      );                                      
+  }                                                                                                                                                                    
+                  
+  public static IEnumerable<ListMemberByTelescopeDto> ListMemberByTelescopeDto(IEnumerable<Member> members)                                                          
+  {                                       
+      return members.Select(MemberByTelescopeDto);                                                                                                                   
+  }   
 }
