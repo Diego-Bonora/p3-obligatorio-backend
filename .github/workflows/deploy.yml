@@ -21,6 +21,13 @@ jobs:
       - name: Publish
         run: dotnet publish Obligatorio-N3D-288669-163914/WebApi/WebApi.csproj -c Release -o ./publish
 
+      - name: Take app offline
+        run: |
+          curl -T /dev/stdin \
+            "ftp://${{ secrets.FTP_SERVER }}/www.Obligatorio-N3D-288669-163914.somee.com/app_offline.htm" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            <<< "Deploying..."
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -29,3 +36,10 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./publish/
           server-dir: /www.Obligatorio-N3D-288669-163914.somee.com/
+
+      - name: Bring app online
+        if: always()
+        run: |
+          curl -X DELE \
+            "ftp://${{ secrets.FTP_SERVER }}/www.Obligatorio-N3D-288669-163914.somee.com/app_offline.htm" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}"
