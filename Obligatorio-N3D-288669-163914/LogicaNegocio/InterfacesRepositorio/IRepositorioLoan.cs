@@ -9,5 +9,7 @@ public interface IRepositorioLoan :
     IRepositorioUpdate<Loan>
 {
     IEnumerable<Loan> GetByCoordinatorId(int coordinatorId);
-    IEnumerable<Loan> GetByMemberAndDate(int memberId, int month, int year);     
+    IEnumerable<Loan> GetByMemberAndDate(int memberId, int month, int year);
+    IEnumerable<Member> GetMembersByTelescope(int telescopeId);
+
 }
