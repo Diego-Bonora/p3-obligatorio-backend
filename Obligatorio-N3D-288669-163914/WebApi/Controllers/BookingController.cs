@@ -18,17 +18,22 @@ public class BookingController : ControllerBase
     private readonly ICUEvaluate<EvaluateBookingDto, AIEvaluationResultDto> _evaluateBooking;
     private readonly ICUGetAllById<ListActiveLoanDto> _getActiveLoans;
     private readonly ICUGetAll<ListCelestialObjectDto> _getCelestialObjects;
+    private readonly ICUGetAll<ListCelestialObjectRankingDto> _getCelestialObjectRanking; 
 
     public BookingController(
         ICUAdd<AddBookingDto> addBooking,
         ICUEvaluate<EvaluateBookingDto, AIEvaluationResultDto> evaluateBooking,
         ICUGetAllById<ListActiveLoanDto> getActiveLoans,
+        ICUGetAll<ListCelestialObjectRankingDto> getCelestialObjectRanking,
         ICUGetAll<ListCelestialObjectDto> getCelestialObjects)
+    
     {
         _addBooking = addBooking;
         _evaluateBooking = evaluateBooking;
         _getActiveLoans = getActiveLoans;
         _getCelestialObjects = getCelestialObjects;
+        _getCelestialObjectRanking = getCelestialObjectRanking;
+
     }
 
     [HttpGet("loans")]
@@ -109,4 +114,21 @@ public class BookingController : ControllerBase
             return StatusCode(500, new Error(500, "Error interno del servidor"));
         }
     }
+    [HttpGet("ranking")]
+    [Loged]                                                                                                                                                                                                                          
+    public IActionResult GetCelestialObjectRanking()
+    {
+        try                                                                                                                                                                                                                          
+        {
+            return Ok(_getCelestialObjectRanking.Ejecutar());                                                                                                                                                                        
+        }                                       
+        catch (InfraestructuraExcepcion ex) 
+        {
+            return StatusCode(ex.StatusCode(), ex.Error());                                                                                                                                                                          
+        }                                       
+        catch (Exception)                                                                                                                                                                                                            
+        {           
+            return StatusCode(500, new Error(500, "Error interno del servidor"));                                                                                                                                                    
+        }                                       
+    }                           
 }
