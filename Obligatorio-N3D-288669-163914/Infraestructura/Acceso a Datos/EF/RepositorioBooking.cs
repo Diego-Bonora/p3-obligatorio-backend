@@ -28,4 +28,10 @@ public class RepositorioBooking : IRepositorioBooking
             .Include(b => b.CelestialObject)
             .ToList();
     }
+    public IEnumerable<Booking> GetCelestialObjectRanking()                                                                                                                                                                          
+    {                                                                                                                                                                                                                                
+        return _context.Bookings
+            .Include(b => b.CelestialObject)                                                                                                                                                                                        
+            .ToList();
+    }    
 }

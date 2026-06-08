@@ -17,4 +17,12 @@ public static class CelestialObjectMapper
     {
         return celestialObjects.Select(ToDto);
     }
+    public static ListCelestialObjectRankingDto ToRankingDto(IGrouping<int, Booking> group)                                                                                                                                          
+    {                                                                                                                                                                                                                                
+        return new ListCelestialObjectRankingDto(                                                                                                                                                                                    
+            group.First().CelestialObject.Name.Value,                                                                                                                                                                                
+            group.First().CelestialObject.Type.Value,                                                                                                                                                                                
+            group.Count()                   
+        );                                                                                                                                                                                                                           
+    }  
 }

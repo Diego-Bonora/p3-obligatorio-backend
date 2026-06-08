@@ -82,11 +82,13 @@ builder.Services.AddScoped<ICUGetAll<ListAuditDto>, GetAllAudits>();
 builder.Services.AddScoped<ICUWithLog<int>, ReturnLoan>();
 builder.Services.AddScoped<ICUGetAllById<ListAuditDto>, GetAuditsByLoan>();
 builder.Services.AddScoped<ICUGetAll<ListEquipmentDto>, GetAllEquipment>();
+builder.Services.AddScoped<ICUGetAll<ListCelestialObjectRankingDto>, GetCelestialObjectRanking>(); 
 builder.Services.AddScoped<ICUGetById<EditEquipmentDto>, GetEquipmentById>();
 builder.Services.AddScoped<ICUGetById<ListLoanDto>, GetLoanById>(); 
 builder.Services.AddScoped<ICUUpdate<EditEquipmentDto>, EditEquipment>();
 builder.Services.AddScoped<ICUDelete, DeleteEquipment>();
 builder.Services.AddScoped<ICUGetAllByFilter<LoanByDateFilterDto, ListLoanByMemberDto>, GetLoansByMemberAndDate>();
+
 
 // RF07 - Booking
 builder.Services.AddScoped<ICUAdd<AddBookingDto>, AddBooking>();
