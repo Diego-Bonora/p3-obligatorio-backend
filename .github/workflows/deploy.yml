@@ -41,6 +41,6 @@ jobs:
       - name: Bring app online
         if: always()
         run: |
-          curl -X DELE \
-            "ftp://${{ secrets.FTP_SERVER }}/www.Obligatorio-N3D-288669-163914.somee.com/app_offline.htm" \
-            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}"
+          curl -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            -Q "DELE /www.Obligatorio-N3D-288669-163914.somee.com/app_offline.htm" \
+            "ftp://${{ secrets.FTP_SERVER }}/"
