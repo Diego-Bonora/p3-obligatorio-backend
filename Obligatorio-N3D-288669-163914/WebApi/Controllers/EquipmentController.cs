@@ -47,7 +47,7 @@ public class EquipmentController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception)
         {
@@ -70,7 +70,7 @@ public class EquipmentController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception)
         {
@@ -93,7 +93,7 @@ public class EquipmentController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception)
         {
@@ -116,7 +116,7 @@ public class EquipmentController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception)
         {
@@ -139,7 +139,7 @@ public class EquipmentController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception)
         {

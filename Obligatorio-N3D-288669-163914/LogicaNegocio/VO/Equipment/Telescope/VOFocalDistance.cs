@@ -12,6 +12,6 @@ public record VOFocalDistance
 
     private void Validate()
     {
-        if (Value < 0) throw new FocalDistanceInvalidException();
+        if (Value < 0) throw new FocalDistanceInvalidException("La distancia focal debe ser mayor a 0.");
     }
 }

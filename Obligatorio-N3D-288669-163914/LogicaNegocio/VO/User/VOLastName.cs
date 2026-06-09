@@ -14,7 +14,7 @@ public record VOLastName
     {
         if (string.IsNullOrEmpty(Value.Trim()))
         {
-            throw new LastNameInvalidException();
+            throw new LastNameInvalidException("El apellido no puede estar vacío.");    
         }
     }
 }

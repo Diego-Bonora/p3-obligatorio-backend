@@ -1,3 +1,5 @@
+using LogicaNegocio.Excepciones.Loan;
+
 namespace LogicaNegocio.Entidades;
 
 public record VODate
@@ -9,8 +11,12 @@ public record VODate
         Value = value;
         Validate();
     }
-    private void Validate()
-    {
-        
+    private void Validate()                                                                                                                                                                                                          
+    {                                                                                                                                                                                                                                
+        if (Value == DateTime.MinValue)                                                                                                                                                                                              
+        {                                                                                                                                                                                                                            
+            throw new DateInvalidException("La fecha no puede estar vacía.");                                                                                                                                                      
+        }                                   
     }
+
 }

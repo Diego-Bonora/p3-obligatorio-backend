@@ -12,6 +12,6 @@ public record VOPixelSize
 
     private void Validate()
     {
-        if (Value < 0) throw new PixelSizeInvalidException();
+        if (Value < 0) throw new PixelSizeInvalidException( "El tamaño del píxel debe ser mayor a 0.");
     }
 }

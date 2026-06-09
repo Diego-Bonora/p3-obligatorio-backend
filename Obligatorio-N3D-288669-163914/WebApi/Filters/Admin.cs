@@ -7,10 +7,15 @@ public class Admin : Attribute, IAuthorizationFilter
 {
     public void OnAuthorization(AuthorizationFilterContext context)
     {
-        if (context.HttpContext.User.Identity?.IsAuthenticated != true
-            || !context.HttpContext.User.IsInRole("Administrator"))
+        if (context.HttpContext.User.Identity?.IsAuthenticated != true)
         {
             context.Result = new UnauthorizedResult();
+            return;
+        }
+
+        if (!context.HttpContext.User.IsInRole("Administrator"))
+        {
+            context.Result = new ForbidResult();
         }
     }
 }

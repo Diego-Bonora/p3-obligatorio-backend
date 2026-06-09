@@ -12,6 +12,6 @@ public record VOViewingAngle
 
     private void Validate()
     {
-        if (Value < 0) throw new ViewingAngleInvalidException();
+        if (Value < 0) throw new ViewingAngleInvalidException( "El ángulo de visión debe ser mayor a 0.");
     }
 }

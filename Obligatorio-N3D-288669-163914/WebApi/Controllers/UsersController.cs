@@ -24,7 +24,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet("members")]
-    [Loged]
+    [Loged][Coordinator]  
     public IActionResult GetAllMembers()
     {
         try
@@ -57,7 +57,7 @@ public class UsersController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message }); 
         }
         catch (Exception)
         {

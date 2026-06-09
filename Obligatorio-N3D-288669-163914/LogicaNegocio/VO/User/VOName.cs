@@ -14,7 +14,7 @@ public record VOName
     {
         if (string.IsNullOrEmpty(Value.Trim()))
         {
-            throw new NameInvalidException();
+            throw new NameInvalidException("El nombre no puede estar vacío.");  
         }
     }
 }

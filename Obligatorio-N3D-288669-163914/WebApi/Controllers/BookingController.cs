@@ -44,15 +44,23 @@ public class BookingController : ControllerBase
         {
             var memberId = int.Parse(User.FindFirst(ClaimTypes.Sid)!.Value);
             return Ok(_getActiveLoans.Ejecutar(memberId));
+        }                                                                                                                                                                                                                            
+        catch (InfraestructuraExcepcion ex) 
+        {                                                                                                                                                                                                                            
+            return StatusCode(ex.StatusCode(), ex.Error());                                                                                                                                                                          
         }
-        catch (Exception)
+        catch (LogicaNegocioException ex)                                                                                                                                                                                            
+        {           
+            return BadRequest(new { message = ex.Message });                                                                                                                                                                         
+        }                                       
+        catch (Exception)                   
         {
-            return StatusCode(500, new Error(500, "Error interno del servidor"));
-        }
+            return StatusCode(500, new Error(500, "Error interno del servidor"));                                                                                                                                                    
+        }    
     }
 
     [HttpGet("celestialobjects")]
-    [Loged]
+    [Loged][Member] 
     public IActionResult GetCelestialObjects()
     {
         try
@@ -84,11 +92,11 @@ public class BookingController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception ex)
         {
-            return StatusCode(500, new Error(500, ex.Message));
+            return StatusCode(500, new Error(500, "Error interno del servidor"));  
         }
     }
 
@@ -107,7 +115,7 @@ public class BookingController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });
         }
         catch (Exception)
         {

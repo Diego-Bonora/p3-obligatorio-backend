@@ -12,6 +12,6 @@ public record VODiameter
 
     private void Validate()
     {
-        if (Value < 0) throw new DiameterInvalidException();
+        if (Value < 0) throw new DiameterInvalidException("El diámetro debe ser mayor a 0.");
     }
 }
