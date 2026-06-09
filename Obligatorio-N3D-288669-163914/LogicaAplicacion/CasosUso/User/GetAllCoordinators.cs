@@ -1,4 +1,5 @@
 using LogicaAplicacion.Dtos.User;
+using LogicaAplicacion.Mappers;
 using LogicaNegocio.Entidades;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
@@ -18,6 +19,6 @@ public class GetAllCoordinators : ICUGetAll<ListCoordinatorDto>
     {
         return _repo.GetAll()
             .OfType<Coordinator>()
-            .Select(c => new ListCoordinatorDto(c.Id, c.Name.Value, c.LastName.Value));
+            .Select(UserMapper.ToCoordinatorDto);
     }
 }

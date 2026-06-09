@@ -1,4 +1,5 @@
 using LogicaAplicacion.Dtos.User;
+using LogicaAplicacion.Mappers;
 using LogicaNegocio.Entidades;
 using LogicaNegocio.InterfacesCasoDeUso;
 using LogicaNegocio.InterfacesRepositorio;
@@ -18,6 +19,6 @@ public class GetAllMembers : ICUGetAll<ListMemberDto>
     {
         return _repo.GetAll()
             .OfType<Member>()
-            .Select(m => new ListMemberDto(m.Id, m.Name.Value, m.LastName.Value));
+            .Select(UserMapper.ToMemberDto);
     }
 }

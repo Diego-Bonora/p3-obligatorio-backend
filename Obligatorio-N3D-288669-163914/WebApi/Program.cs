@@ -69,7 +69,7 @@ builder.Services.AddScoped<IRepositorioCelestialObject, RepositorioCelestialObje
 builder.Services.AddScoped<IRepositorioBooking, RepositorioBooking>();
 
 // Casos de uso
-builder.Services.AddScoped<ICULogin<LoginDto>, Login>();
+builder.Services.AddScoped<ICULogin<LoginDto, LoginResponseDto>, Login>();
 builder.Services.AddScoped<ICUAdd<AddUserDto>, AddUser>();
 builder.Services.AddScoped<ICUGetAll<ListMemberDto>, GetAllMembers>();
 builder.Services.AddScoped<ICUGetAll<ListCoordinatorDto>, GetAllCoordinators>();

@@ -6,6 +6,15 @@ namespace LogicaAplicacion.Mappers;
 
 public static class UserMapper
 {
+    public static ListCoordinatorDto ToCoordinatorDto(Coordinator c)
+        => new(c.Id, c.Name.Value, c.LastName.Value);
+
+    public static ListMemberDto ToMemberDto(Member m)
+        => new(m.Id, m.Name.Value, m.LastName.Value);
+
+    public static LoginResponseDto ToLoginResponseDto(User user)
+        => new(user.Id, user.Username.Value, user.GetType().Name);
+
     public static User FromDto(AddUserDto userDto)
     {
         return userDto.Role switch
@@ -19,7 +28,7 @@ public static class UserMapper
             "Member" => new Member(0, new VOName(userDto.Name), new VOLastName(userDto.LastName),
                 new VOPhone(userDto.Phone), new VOEmail(userDto.Email), new VOPassword(userDto.Password),
                 new VOUsername(userDto.Username)),
-            _ => throw new Exception("Rol inválido")
+            _ => throw new RolInvalidException("Rol inválido")
         };
     }
 
