@@ -35,7 +35,7 @@ public class LoginController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message });  
         }
         catch (Exception)
         {

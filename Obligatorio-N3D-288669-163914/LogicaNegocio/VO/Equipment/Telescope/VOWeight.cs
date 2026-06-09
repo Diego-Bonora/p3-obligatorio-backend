@@ -12,6 +12,6 @@ public record VOWeight
 
     private void Validate()
     {
-        if (Value < 0) throw new WeightInvalidException();
+        if (Value < 0) throw new WeightInvalidException( "El peso debe ser mayor a 0.");
     }
 }

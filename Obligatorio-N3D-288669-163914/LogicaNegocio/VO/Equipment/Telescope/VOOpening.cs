@@ -12,6 +12,6 @@ public record VOOpening
 
     private void Validate()
     {
-        if (Value < 0) throw new OpeningInvalidException();
+        if (Value < 0) throw new OpeningInvalidException("La apertura debe ser mayor a 0.");
     }
 }

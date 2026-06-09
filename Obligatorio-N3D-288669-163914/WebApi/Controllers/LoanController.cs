@@ -50,7 +50,7 @@ public class LoanController : ControllerBase
     {
         try
         {
-            var coordinator = Request.Headers["X-Username"].ToString();
+            var coordinator = User.FindFirst(ClaimTypes.Name)!.Value; 
             _addLoan.Ejecutar(dto, coordinator);
             return StatusCode(201, "Préstamo creado correctamente");
         }
@@ -60,11 +60,11 @@ public class LoanController : ControllerBase
         }
         catch (UnauthorizedException ex)
         {
-            return StatusCode(403, ex.Message);
+            return StatusCode(403, new { message = ex.Message }); 
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message }); 
         }
         catch (Exception)
         {
@@ -96,7 +96,7 @@ public class LoanController : ControllerBase
     {
         try
         {
-            var coordinator = Request.Headers["X-Username"].ToString();
+            var coordinator = User.FindFirst(ClaimTypes.Name)!.Value; 
             _returnLoan.Ejecutar(id, coordinator);
             return Ok("Préstamo devuelto correctamente");
         }
@@ -106,11 +106,11 @@ public class LoanController : ControllerBase
         }
         catch (UnauthorizedException ex)
         {
-            return StatusCode(403, ex.Message);
+            return StatusCode(403, new { message = ex.Message }); 
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message }); 
         }
         catch (Exception)
         {
@@ -119,6 +119,7 @@ public class LoanController : ControllerBase
     }
 
     [HttpGet("availability/{id}")]
+    [Loged][Coordinator]
     public IActionResult CheckAvailability(int id)
     {
         try
@@ -134,7 +135,7 @@ public class LoanController : ControllerBase
         }
         catch (LogicaNegocioException ex)
         {
-            return BadRequest(ex.Message);
+            return BadRequest(new { message = ex.Message }); 
         }
         catch (Exception)
         {
@@ -142,6 +143,7 @@ public class LoanController : ControllerBase
         }
     }
     [HttpGet("coordinator/{coordinatorId}")]
+    [Loged][Admin]  
   public IActionResult GetByCoordinator(int coordinatorId)                                                                                                                                                                         
   {                                                       
       try                                                                                                                                                                                                                          
@@ -151,7 +153,11 @@ public class LoanController : ControllerBase
       catch (InfraestructuraExcepcion ex)                                                                                                                                                                                          
       {                                                                                                                                                                                                                            
           return StatusCode(ex.StatusCode(), ex.Error());
-      }                                                                                                                                                                                                                            
+      }
+      catch (LogicaNegocioException ex)                                                                                                                                                                                            
+      {                                       
+          return BadRequest(new { message = ex.Message });
+      }
       catch (Exception)
       {                                                                                                                                                                                                                            
           return StatusCode(500, new Error(500, "Error interno del servidor"));
@@ -159,6 +165,7 @@ public class LoanController : ControllerBase
   }      
   
     [HttpGet("{id}")]   
+    [Loged][Admin] 
     public IActionResult GetById(int id)
     {                                                                                                                                                                                                                                
         try                                     
@@ -168,7 +175,11 @@ public class LoanController : ControllerBase
         catch (InfraestructuraExcepcion ex)
         {                                                                                                                                                                                                                            
             return StatusCode(ex.StatusCode(), ex.Error());
-        }                                                  
+        }
+        catch (LogicaNegocioException ex)                                                                                                                                                                                            
+        {           
+            return BadRequest(new { message = ex.Message });
+        }                                                      
         catch (Exception)                       
         {                                                                                                                                                                                                                            
             return StatusCode(500, new Error(500, "Error interno del servidor"));
@@ -188,7 +199,11 @@ public class LoanController : ControllerBase
       catch (InfraestructuraExcepcion ex)
       {                                                                                                                                                                                                                            
           return StatusCode(ex.StatusCode(), ex.Error());
-      }                                                                                                                                                                                                                            
+      }
+      catch (LogicaNegocioException ex)   
+      {
+          return BadRequest(new { message = ex.Message });                                                                                                                                                                         
+      }
       catch (Exception)
       {                                                                                                                                                                                                                            
           return StatusCode(500, new Error(500, "Error interno del servidor"));
@@ -205,7 +220,11 @@ public class LoanController : ControllerBase
         catch (InfraestructuraExcepcion ex) 
         {                                       
             return StatusCode(ex.StatusCode(), ex.Error());                                                                                                              
-        }                                       
+        }
+        catch (LogicaNegocioException ex)                                                                                                                                                                                            
+        {
+            return BadRequest(new { message = ex.Message });                                                                                                                                                                         
+        }    
         catch (Exception)                                                                                                                                                
         {           
             return StatusCode(500, new Error(500, "Error interno del servidor"));                                                                                        

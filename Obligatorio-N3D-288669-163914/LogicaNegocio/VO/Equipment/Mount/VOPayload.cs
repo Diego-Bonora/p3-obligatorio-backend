@@ -12,6 +12,6 @@ public record VOPayload
 
     private void Validate()
     {
-        if (Value < 0) throw new PayloadInvalidException();
+        if (Value < 0) throw new PayloadInvalidException("La carga útil debe ser mayor a 0.");
     }
 }

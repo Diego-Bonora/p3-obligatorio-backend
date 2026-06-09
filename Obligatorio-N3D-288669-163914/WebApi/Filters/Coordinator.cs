@@ -7,10 +7,16 @@ public class Coordinator : Attribute, IAuthorizationFilter
 {
     public void OnAuthorization(AuthorizationFilterContext context)
     {
-        if (context.HttpContext.User.Identity?.IsAuthenticated != true
-            || !context.HttpContext.User.IsInRole("Coordinator"))
+        if (context.HttpContext.User.Identity?.IsAuthenticated != true)
         {
             context.Result = new UnauthorizedResult();
+            return;
         }
+
+        if (!context.HttpContext.User.IsInRole("Coordinator"))
+        {
+            context.Result = new ForbidResult();
+        }
+
     }
 }
