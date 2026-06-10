@@ -20,12 +20,14 @@ public class Context : DbContext
     public DbSet<Audit> Audits { get; set; }
     public DbSet<Status> Statuses { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        base.OnConfiguring(optionsBuilder);
-        optionsBuilder.UseSqlServer(
-            @"Server=Obligatorio-N3D-288669-163914.mssql.somee.com;Database=Obligatorio-N3D-288669-163914;User Id=DiegoBonora_SQLLogin_1;Password=8rsy7us9so;TrustServerCertificate=True;");
-    }
+    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    // {
+    //     base.OnConfiguring(optionsBuilder);
+    //     optionsBuilder.UseSqlServer(
+    //         @"Server=Obligatorio-N3D-288669-163914.mssql.somee.com;Database=Obligatorio-N3D-288669-163914;User Id=DiegoBonora_SQLLogin_1;Password=8rsy7us9so;TrustServerCertificate=True;");
+    // }
+    
+    
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
