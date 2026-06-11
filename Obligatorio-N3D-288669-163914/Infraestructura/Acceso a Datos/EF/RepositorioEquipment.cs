@@ -41,6 +41,9 @@ public class RepositorioEquipment : IRepositorioEquipment
 
     public void Update(Equipment obj)
     {
+        var local = _context.Equipments.Local.FirstOrDefault(e => e.Id == obj.Id);
+        if (local != null)
+            _context.Entry(local).State = Microsoft.EntityFrameworkCore.EntityState.Detached;
         _context.Equipments.Update(obj);
         _context.SaveChanges();
     }
