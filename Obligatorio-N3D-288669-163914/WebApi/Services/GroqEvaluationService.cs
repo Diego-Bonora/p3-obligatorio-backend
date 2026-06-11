@@ -42,7 +42,18 @@ public class GroqEvaluationService : IEquipmentEvaluationService
         var responseJson = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
 
         if (!response.IsSuccessStatusCode)
-            throw new Exception($"Error al llamar a Groq: {responseJson}");
+        {
+            try
+            {
+                using var errDoc = JsonDocument.Parse(responseJson);
+                var groqMsg = errDoc.RootElement.GetProperty("error").GetProperty("message").GetString();
+                throw new Exception(groqMsg);
+            }
+            catch (Exception ex) when (ex.Message == responseJson || ex is JsonException || ex is KeyNotFoundException)
+            {
+                throw new Exception($"Error al llamar a Groq: {responseJson}");
+            }
+        }
 
         using var doc = JsonDocument.Parse(responseJson);
         var content = doc.RootElement
