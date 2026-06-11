@@ -96,7 +96,7 @@ public class BookingController : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500, new Error(500, "Error interno del servidor"));  
+            return StatusCode(500, new Error(500, ex.Message));
         }
     }
 

@@ -27,6 +27,13 @@ public class AddLoan : ICUWithLog<AddLoanDto>
 
     public void Ejecutar(AddLoanDto dto, string coordinatorUsername)
     {
+        if (dto.TelescopeId == 0)
+            throw new NullDataException("Seleccione un telescopio");
+        if (dto.MountId == 0)
+            throw new NullDataException("Seleccione una montura");
+        if (dto.MemberId == 0)
+            throw new NullDataException("Seleccione un socio");
+
         var coordinator = _repoUser.GetByUsername(coordinatorUsername) as Coordinator
                           ?? throw new UnauthorizedException("Solo un coordinador puede realizar esta acción");
 
